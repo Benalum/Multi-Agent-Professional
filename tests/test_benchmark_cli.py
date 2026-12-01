@@ -1,6 +1,6 @@
 import unittest
 from map_core.benchmark import benchmark
-from map_core.benchmark_cli import strategies
+from map_core.benchmark_cli import strategies,summarize
 from map_core.evaluation import ExamItem
 
 class MockProvider:
@@ -23,3 +23,21 @@ class BenchmarkIntegrationTests(unittest.TestCase):
         r=benchmark([ExamItem('1','unmatched','A')],MockProvider(),strategies(),model='mock')
         self.assertEqual(r['hybrid']['abstained'],1)
         self.assertEqual(r['collaborative']['provider_calls'],0)
+    def test_summary(self):
+        r=benchmark([ExamItem('1','reaction optimization','A')],MockProvider(),strategies(),model='mock')
+        summary=summarize(r)
+        self.assertEqual(len(summary['comparisons']),4)
+        self.assertFalse(summary['promotion_authorized'])
+        for result in summary['comparisons'].values():
+            self.assertEqual(result['accuracy_delta'],0)
+            self.assertEqual(result['adjusted_p'],1)
+            self.assertIsNone(result['input_token_delta'])
+    def test_complete_usage(self):
+        class Metered:
+            def answer(self,*args):
+                self.last_usage={'input_tokens':10,'output_tokens':2}
+                return 'A'
+        r=benchmark([ExamItem('1','reaction optimization','A')],Metered(),strategies(),model='mock')
+        result=summarize(r)['comparisons']['single__hybrid']
+        self.assertEqual(result['input_token_delta'],60)
+        self.assertEqual(result['output_token_delta'],12)
