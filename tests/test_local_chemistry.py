@@ -1,6 +1,6 @@
 import json
 import unittest
-from unittest.mock import Mock
+from unittest.mock import MagicMock
 from map_core.chemistry import chemistry_registry
 from map_core.ollama import OllamaProvider
 
@@ -16,7 +16,7 @@ class OllamaTests(unittest.TestCase):
     def setUp(self):
         self.provider = OllamaProvider('test-model')
         self.expert = chemistry_registry().experts['general chemistry']
-        self.provider.opener = Mock()
+        self.provider.opener = MagicMock()
         self.response = self.provider.opener.open.return_value.__enter__.return_value
     def respond(self, **overrides):
         data = {'done': True, 'eval_count': 3, 'message': {'content': 'example'}}
