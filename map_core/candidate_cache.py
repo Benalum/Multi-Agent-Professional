@@ -11,7 +11,7 @@ from .profession_network import identifier
 FORMAT = 'map-definition-cache-v1'
 
 
-def get_candidate(root, name, records, keys):
+def get_candidate(root, name, records, keys, *, restore_only=False):
     if not identifier(name) or not 2 <= len(keys) <= 16:
         raise ValueError('invalid candidate identity or curriculum')
     lessons = [{'id': key, 'phrases': records[key][1]} for key in keys]
@@ -54,6 +54,8 @@ def get_candidate(root, name, records, keys):
 
     if path.exists():
         return restore(), path, 'restored'
+    if restore_only:
+        raise FileNotFoundError('candidate must be trained before evaluation')
     student = Student(lessons, epochs=120)
     payload = {'binding':binding,'weights':student.weights}
     data = canonical({'payload':payload,'sha256':digest(payload)})
