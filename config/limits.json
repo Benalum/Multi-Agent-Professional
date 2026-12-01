@@ -15,5 +15,7 @@
   "training_batch_size": 1,
   "training_lr_millionths": 100,
   "sweep_total_calls": 10000,
-  "sweep_configurations": 16
+  "sweep_configurations": 16,
+  "proposal_limit": 3,
+  "proposal_gain_basis_points": 500
 }
