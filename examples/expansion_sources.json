@@ -1,0 +1,7 @@
+[
+  {"id":"linear_equation","book":"college-algebra-2e","page":"2-2-linear-equations-in-one-variable","professions":["mathematics"],"concepts":["linear_equation"],"marker":"linear equation","expected_sha256":null},
+  {"id":"constant_acceleration","book":"university-physics-volume-1","page":"3-4-motion-with-constant-acceleration","professions":["physics","mathematics","mechanics"],"concepts":["constant_acceleration","constant_acceleration_displacement"],"marker":"constant acceleration","expected_sha256":null},
+  {"id":"psychology_learning","book":"psychology-2e","page":"6-1-what-is-learning","professions":["psychology"],"concepts":["learning"],"marker":"learning","expected_sha256":null},
+  {"id":"classical_conditioning","book":"psychology-2e","page":"6-2-classical-conditioning","professions":["psychology","behavioral_psychology"],"concepts":["classical_conditioning"],"marker":"classical conditioning","expected_sha256":null},
+  {"id":"operant_conditioning","book":"psychology-2e","page":"6-3-operant-conditioning","professions":["psychology","behavioral_psychology"],"concepts":["operant_conditioning"],"marker":"operant conditioning","expected_sha256":null}
+]
