@@ -1,0 +1,18 @@
+[
+  {"id":"learning_a","question":"How can experience produce a lasting change in behavior or knowledge?","expected":"learning"},
+  {"id":"learning_b","question":"What is the broad psychological process of acquiring knowledge through experience?","expected":"learning"},
+  {"id":"classical_a","question":"How can a neutral stimulus become a conditioned response trigger?","expected":"classical_conditioning"},
+  {"id":"classical_b","question":"A dog hears a bell before food repeatedly and starts salivating at the bell. Which type of learning is this?","expected":"classical_conditioning"},
+  {"id":"classical_c","question":"Explain the association between stimuli in Pavlovian learning.","expected":"classical_conditioning"},
+  {"id":"operant_a","question":"Which learning process changes behavior through its consequences?","expected":"operant_conditioning"},
+  {"id":"operant_b","question":"A rat presses a lever more often because it receives food. What learning mechanism is involved?","expected":"operant_conditioning"},
+  {"id":"operant_c","question":"How do punishment and reinforcement influence a behavior through consequences?","expected":"operant_conditioning"},
+  {"id":"observational_a","question":"What learning occurs through imitation after watching someone else?","expected":"observational_learning"},
+  {"id":"observational_b","question":"A child copies a parent's actions without being rewarded. Identify the learning process.","expected":"observational_learning"},
+  {"id":"observational_c","question":"Explain learning a new behavior by observing a model.","expected":"observational_learning"},
+  {"id":"unknown_a","question":"What is the role of the hippocampus in memory consolidation?","expected":null},
+  {"id":"unknown_b","question":"How do you calculate the molarity of a solution?","expected":null},
+  {"id":"unknown_c","question":"Compare classical conditioning and operant conditioning with two examples.","expected":null},
+  {"id":"unknown_d","question":"Can classical conditioning cure a neurological disease?","expected":null},
+  {"id":"unknown_e","question":"Explain the syntax of a for loop in Python.","expected":null}
+]
