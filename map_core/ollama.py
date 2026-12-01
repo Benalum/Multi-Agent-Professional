@@ -19,12 +19,14 @@ class OllamaProvider:
             raise ValueError('invalid response limit')
         self.max_response_bytes = max_response_bytes
         self.model = model
+        self.last_usage = None
         self.url = f'http://127.0.0.1:{port}/api/chat'
         self.timeout = timeout
         self.max_context_chars = max_context_chars
         self.opener = build_opener(ProxyHandler({}), NoRedirect())
 
     def answer(self, expert, question, peer_notes, max_tokens):
+        self.last_usage = None
         if type(max_tokens) is not int or max_tokens < 1:
             raise ValueError('invalid token limit')
         data = json.dumps({'question': question, 'unverified_peer_notes': peer_notes})
@@ -47,4 +49,6 @@ class OllamaProvider:
         content = result['message']['content']
         if not isinstance(content, str) or not content.strip():
             raise ValueError('invalid model output')
+        prompt = result.get('prompt_eval_count')
+        self.last_usage = {'output_tokens': count, 'input_tokens': prompt if type(prompt) is int and prompt >= 0 else None}
         return content
