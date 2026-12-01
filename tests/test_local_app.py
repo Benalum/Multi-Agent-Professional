@@ -40,6 +40,8 @@ class LocalAppTests(unittest.TestCase):
         self.assertEqual(set(state['definition_candidates']),{'psychology','behavioral_psychology'})
         r=self.app.cycle()
         self.assertEqual(r['status'],'research_cycle_complete')
+        self.assertEqual(set(r['numerical_evaluations']),{'chemistry','mathematics','physics'})
+        self.assertTrue(all(not e['promotion_authorized'] for e in r['numerical_evaluations'].values()))
         self.assertEqual(r['evaluations']['psychology']['benchmark']['learned_correct'],7)
         self.assertEqual(r['evaluations']['psychology']['revision']['status'],'retain_baseline_for_research')
         self.assertTrue(Path(r['report_path']).is_file())
