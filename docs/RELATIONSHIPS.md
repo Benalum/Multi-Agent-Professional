@@ -1,0 +1,2 @@
+# Evidence-derived relationship graph
+Builds read-only weighted edges from comparable independent exam reports. Complementarity is oracle union accuracy minus best individual accuracy. Shared failure is fraction neither gets correct. Jaccard measures overlap of correct question sets, undefined if both empty. Ranking is exploratory, not proof collaboration works; no routing mutation, training or promotion. Four synthetic tests added. CI for recent commits not confirmed. Keep protected outcomes private.
