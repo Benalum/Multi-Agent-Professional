@@ -26,6 +26,9 @@ def cycle(discovery,evaluation,registry,provider,*,model,limits=None):
     if bound>settings['sweep_total_calls']:
         raise ValueError('cycle exceeds total budget')
     observed=profile(discovery,provider,experts,model=model,limits=settings)
+    if any(r['errors'] for r in observed['reports'].values()):
+        return {'status':'discovery_failed','provider_calls':discovery_calls,'max_provider_calls':bound,
+                'failed_experts':[name for name,r in observed['reports'].items() if r['errors']], 'promotion_authorized':False}
     graph=relationship_graph(observed['reports'])
     proposals=propose(graph,limits=settings)
     remaining=dict(settings,sweep_total_calls=settings['sweep_total_calls']-discovery_calls)
