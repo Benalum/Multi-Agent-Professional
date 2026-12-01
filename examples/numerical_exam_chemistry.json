@@ -1,0 +1,123 @@
+[
+  {
+    "id": "density",
+    "question": "Determine the density of this sample given its mass and volume",
+    "values": {
+      "mass_g": 54,
+      "volume_ml": 20
+    },
+    "expected": {
+      "concept": "density",
+      "value": 2.7,
+      "unit": "g/mL"
+    }
+  },
+  {
+    "id": "moles",
+    "question": "Find how many moles correspond to this chemical mass and molar mass",
+    "values": {
+      "mass_g": 36,
+      "molar_mass": 18
+    },
+    "expected": {
+      "concept": "moles",
+      "value": 2,
+      "unit": "mol"
+    }
+  },
+  {
+    "id": "gibbs",
+    "question": "Compute Gibbs free energy change with supplied entropy enthalpy and temperature",
+    "values": {
+      "enthalpy_kj_mol": -40,
+      "entropy_j_mol_k": -100,
+      "temperature_k": 300
+    },
+    "expected": {
+      "concept": "gibbs",
+      "value": -10,
+      "unit": "kJ/mol"
+    }
+  },
+  {
+    "id": "gas",
+    "question": "Find the ideal gas pressure using known moles volume and temperature",
+    "values": {
+      "moles": 1,
+      "temperature_k": 300,
+      "volume_l": 10
+    },
+    "expected": {
+      "concept": "ideal_gas",
+      "value": 2.49433878,
+      "unit": "bar"
+    }
+  },
+  {
+    "id": "decay",
+    "question": "What remaining fraction follows first order decay for this rate and time",
+    "values": {
+      "rate_per_s": 0.2,
+      "time_s": 5
+    },
+    "expected": {
+      "concept": "first_order",
+      "value": 0.36787944117144233,
+      "unit": "fraction"
+    }
+  },
+  {
+    "id": "molarity",
+    "question": "Find the molarity given solute moles and volume of solution",
+    "values": {
+      "solute_mol": 0.5,
+      "solution_l": 0.25
+    },
+    "expected": {
+      "concept": "molarity",
+      "value": 2,
+      "unit": "mol/L"
+    }
+  },
+  {
+    "id": "heat",
+    "question": "Determine heat released by the sample with specific heat and temperature change",
+    "values": {
+      "mass_g": 10,
+      "specific_heat_j_g_k": 4,
+      "delta_temperature_k": -5
+    },
+    "expected": {
+      "concept": "calorimetry",
+      "value": -200,
+      "unit": "J"
+    }
+  },
+  {
+    "id": "half",
+    "question": "Find the half life of a first order reaction with specified rate constant",
+    "values": {
+      "rate_per_s": 0.1
+    },
+    "expected": {
+      "concept": "half_life",
+      "value": 6.931471805599452,
+      "unit": "s"
+    }
+  },
+  {
+    "id": "unknown",
+    "question": "Describe the molecular structure of an unknown material",
+    "values": {},
+    "expected": null
+  },
+  {
+    "id": "zero",
+    "question": "Find density from mass and volume when the volume is zero",
+    "values": {
+      "mass_g": 3,
+      "volume_ml": 0
+    },
+    "expected": null
+  }
+]
