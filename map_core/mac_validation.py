@@ -17,7 +17,7 @@ from .source_manifest import load_manifest, validate
 from .lesson_checkpoint import digest
 
 
-def run(output, live=False, *, runner=subprocess.run):
+def run(output, live=False, *, discover=False, runner=subprocess.run):
     root=Path(output)
     root.mkdir(parents=True,exist_ok=True)
     directory=Path(tempfile.mkdtemp(prefix='validation-',dir=root))
@@ -78,6 +78,25 @@ def run(output, live=False, *, runner=subprocess.run):
             report['additional_acquisitions'][name]=entry
         if report['chemistry_acquisition'].get('exit_code')!=0 or any(r.get('exit_code')!=0 or r.get('evidence_status')!='review_required' for r in report['additional_acquisitions'].values()):
             return finish('acquisition_attention_required')
+    if discover:
+        report['literature_discovery']={}
+        for name in ('biology','neuroscience'):
+            entry=command('discovery_'+name,['-m','map_core.education_discovery','--database',str(directory/'profession_gaps.sqlite'),'--reports',str(directory/'discovery.sqlite'),'--profession',name,'--candidate','psychology','--execute'],60)
+            if entry.get('exit_code')==0:
+                try:
+                    result=read_json(entry['log'])
+                    if result['profession']!=name or result['job_id']!=jobs[name]['job_id'] or result['training_authorized'] is not False or result['promotion_authorized'] is not False:
+                        raise ValueError('unexpected discovery report')
+                    publications=result['publications']
+                    if result.get('report_sha256')!=digest({k:v for k,v in result.items() if k!='report_sha256'}) or not isinstance(publications,list) or not 1<=len(publications)<=5 or any(not isinstance(pub,dict) or pub.get('status') not in ('excluded','metadata_only','license_review_required') for pub in publications) or all(pub['status']=='excluded' for pub in publications):
+                        raise ValueError('invalid discovery evidence')
+                    entry['evidence_status']=result['status']
+                    entry['publications']=len(publications)
+                except (OSError,ValueError,KeyError,TypeError):
+                    entry['evidence_status']='invalid_report'
+            report['literature_discovery'][name]=entry
+        if any(e.get('exit_code')!=0 or e.get('evidence_status')!='review_required' or not 1<=e.get('publications',0)<=5 for e in report['literature_discovery'].values()):
+            return finish('discovery_attention_required')
     return finish('development_checks_passed')
 
 
@@ -85,8 +104,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output',default='local_runs')
     p.add_argument('--live',action='store_true')
+    p.add_argument('--discover',action='store_true',help='attempt two bounded OpenAlex metadata searches')
     a=p.parse_args()
-    result=run(a.output,a.live)
+    result=run(a.output,a.live,discover=a.discover)
     print(json.dumps(result,indent=2))
     return 0 if result['status']=='development_checks_passed' else 1
 
