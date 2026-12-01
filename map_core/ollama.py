@@ -8,13 +8,16 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 class OllamaProvider:
-    def __init__(self, model, port=11434, timeout=60, max_context_chars=12000):
+    def __init__(self, model, port=11434, timeout=60, max_context_chars=12000, max_response_bytes=1048576):
         if not isinstance(model, str) or not model.strip():
             raise ValueError('model required')
         if type(port) is not int or not 1 <= port <= 65535:
             raise ValueError('invalid port')
         if not math.isfinite(timeout) or timeout <= 0 or type(max_context_chars) is not int or max_context_chars < 1:
             raise ValueError('invalid limits')
+        if type(max_response_bytes) is not int or max_response_bytes < 1:
+            raise ValueError('invalid response limit')
+        self.max_response_bytes = max_response_bytes
         self.model = model
         self.url = f'http://127.0.0.1:{port}/api/chat'
         self.timeout = timeout
@@ -34,8 +37,8 @@ class OllamaProvider:
                        {'role': 'user', 'content': data}]}
         request = Request(self.url, data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json'}, method='POST')
         with self.opener.open(request, timeout=self.timeout) as response:
-            raw = response.read(1048577)
-        if len(raw) > 1048576:
+            raw = response.read(self.max_response_bytes + 1)
+        if len(raw) > self.max_response_bytes:
             raise ValueError('response too large')
         result = json.loads(raw)
         count = result.get('eval_count')
