@@ -1,0 +1,22 @@
+[
+  {
+    "id": "neuron_a",
+    "question": "Which specialized cell processes electrical and chemical messages?",
+    "expected": "neuron"
+  },
+  {
+    "id": "synapse_a",
+    "question": "How do chemical messengers cross the gap between communicating nerve cells and bind receptors?",
+    "expected": "synaptic_transmission"
+  },
+  {
+    "id": "potential_a",
+    "question": "Identify a propagated electrical impulse produced by changing membrane ion conductance.",
+    "expected": "action_potential"
+  },
+  {
+    "id": "unknown_a",
+    "question": "What is the chemical formula of sodium chloride?",
+    "expected": null
+  }
+]
