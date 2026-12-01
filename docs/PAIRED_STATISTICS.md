@@ -1,0 +1,2 @@
+# Paired statistics
+Ordered outcome labels (not questions or answers) enable exact McNemar tests and seeded percentile bootstrap intervals for accuracy differences. Abstentions and errors count as not correct. Shared failures are architecture-level overlap, not individual professional error correlation. Assumes independent sampled question pairs; clustered or repeated questions require different inference. No multiple-comparison correction, no actual model evidence, no promotion authority. Four synthetic tests added. Prior CI 46564408752 passed 110 tests.

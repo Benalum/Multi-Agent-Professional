@@ -1,0 +1,2 @@
+# Adapter checkpoint prototype
+Content-addressed local byte snapshots with parent lineage, base-model labels, SHA-256 verification, deduplication and restoration. No actual adapter format validation, model loading, promotion or runtime rollback. Base-model labels are not immutable model hashes. Default per-blob limit 100 MiB, constructor configurable; central limits integration pending. Trusted local directory required; no total quota, concurrent adversary protection or orphan cleanup. Six synthetic tests added. Prior dataset suite passed CI 46562537875 (81 tests).

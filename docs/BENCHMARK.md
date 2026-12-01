@@ -1,0 +1,2 @@
+# Benchmark foundation
+Paired exact-answer evaluation on identical items, single and repeated generalist baselines, strategy callbacks, per-question provider call ceilings and reserved output token accounting. Equal ceilings are not equal actual compute; input tokens, actual generated tokens, model identity and random seed enforcement remain pending. Trusted callbacks only; no isolation or actual model experiment. Three synthetic tests added. Previous CI 46563782250 verified 102 tests and 91% combined statement/branch coverage.
