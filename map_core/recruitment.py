@@ -3,8 +3,8 @@ import argparse
 import json
 from pathlib import Path
 import tempfile
-from .lesson_engine import Student, words
-from .lesson_checkpoint import digest
+from .lesson_engine import words
+from .candidate_cache import get_candidate
 from .profession_network import identifier, read_json, configure
 from .profession_discovery import load_taxonomy, discover
 from .shared_knowledge import KnowledgeStore, validate
@@ -64,14 +64,9 @@ def recruit(question, taxonomy, available, catalog, output):
         if name not in selected:
             report['unresolved'].append(name)
             continue
-        lessons=[{'id':key,'phrases':records[key][1]} for key in selected[name]]
-        student=Student(lessons)
-        payload={'format':'map-definition-research-v1','ids':student.ids,'vocabulary':list(student.index),
-                 'weights':student.weights,'curriculum_sha256':digest(lessons),'knowledge_snapshot':report['knowledge']['snapshot']}
-        checkpoint=directory/(name+'.candidate.json')
-        checkpoint.write_text(json.dumps({'payload':payload,'sha256':digest(payload)},indent=2),encoding='utf-8')
+        student,checkpoint,origin=get_candidate(root/'candidates',name,records,selected[name])
         report['candidates'][name]={'status':'research_candidate','parameters':len(student.ids)*(len(student.index)+1),
-                                    'checkpoint':str(checkpoint),'answer':candidate_answer(student,records,question),
+                                    'checkpoint':str(checkpoint),'origin':origin,'answer':candidate_answer(student,records,question),
                                     'evaluation_required':True,'deployment_authorized':False}
     (directory/'summary.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     return report
