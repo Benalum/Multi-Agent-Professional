@@ -18,7 +18,7 @@ def normalize(text):
 def exam_digest(items):
     return hashlib.sha256(json.dumps([asdict(i) for i in items],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
-def evaluate(items, answer, *, model, mode, limits=None, seed=0):
+def evaluate(items, answer, *, model, mode, limits=None, seed=0, capture_answers=False):
     items=tuple(items)
     if not items or len({i.identifier for i in items})!=len(items):
         raise ValueError('empty exam or duplicate identifiers')
@@ -29,9 +29,11 @@ def evaluate(items, answer, *, model, mode, limits=None, seed=0):
     effective=load_limits(overrides=limits)
     correct=abstained=errors=0
     outcomes=[]
+    answers=[]
     start=time.monotonic()
     for item in items:
         outcome='incorrect'
+        response=None
         try:
             # Never pass expected answers or identifiers to the candidate.
             response=answer(item.question)
@@ -48,10 +50,15 @@ def evaluate(items, answer, *, model, mode, limits=None, seed=0):
             errors+=1
             outcome='error'
         outcomes.append(outcome)
-    return {'exam_sha256':exam_digest(items),'model':model,'mode':mode,'limits':effective,
+        if capture_answers:
+            answers.append({'identifier':item.identifier,'answer':response if isinstance(response,str) else None,'outcome':outcome})
+    report={'exam_sha256':exam_digest(items),'model':model,'mode':mode,'limits':effective,
             'seed_label':seed,'total':len(items),'correct':correct,'abstained':abstained,'errors':errors,
             'outcomes':outcomes,'accuracy':correct/len(items),'coverage':(len(items)-abstained-errors)/len(items),
             'elapsed_seconds':time.monotonic()-start,'scoring':'normalized_exact_match'}
+
+    if capture_answers: report['answers']=answers
+    return report
 
 def compare(baseline,candidate):
     for key in ('exam_sha256','scoring','total','limits','seed_label'):
