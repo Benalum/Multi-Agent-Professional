@@ -7,7 +7,11 @@ from html.parser import HTMLParser
 from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
 
 BASE = 'https://openstax.org/books/chemistry-2e/pages/'
-SECTIONS = {'molarity': ('3-3-molarity', 'molarity'),
+SECTIONS = {'density': ('1-4-measurements', 'density'),
+            'moles': ('3-1-formula-mass-and-the-mole-concept', 'molar mass'),
+            'gibbs': ('16-4-free-energy', 'free energy'),
+            'ideal_gas': ('9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law', 'ideal gas'),
+            'molarity': ('3-3-molarity', 'molarity'),
             'calorimetry': ('5-2-calorimetry', 'specific heat'),
             'half_life': ('12-4-integrated-rate-laws', 'half-life')}
 LICENSE_URL = BASE+'preface'
@@ -73,7 +77,7 @@ def inspect(section, raw):
             'training_authorized': False, 'promotion_authorized': False}
 
 
-def acquire(section, *, opener=None):
+def download(section, *, opener=None):
     if section not in SECTIONS:
         raise ValueError('unknown section')
     url = BASE+SECTIONS[section][0]
@@ -87,7 +91,13 @@ def acquire(section, *, opener=None):
         if response.headers.get('Content-Encoding', 'identity').lower() != 'identity':
             raise ValueError('unsupported encoding')
         raw = response.read(MAX_BYTES+1)
-    return inspect(section, raw)
+    if len(raw) > MAX_BYTES:
+        raise ValueError('oversized document')
+    return raw
+
+
+def acquire(section, *, opener=None):
+    return inspect(section, download(section, opener=opener))
 
 
 def main():
