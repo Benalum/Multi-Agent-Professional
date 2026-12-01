@@ -1,0 +1,8 @@
+{
+  "catalogs": ["chemistry_lessons_v3.json", "mathematics_lessons.json"],
+  "professions": [
+    {"id":"chemistry","topics":["density","moles","gibbs","gas","molarity","heat","decay","kinetics","enthalpy","entropy"],"concepts":["density","moles","gibbs","ideal_gas","first_order","molarity","calorimetry","half_life"]},
+    {"id":"mathematics","topics":["volume","geometry","linear","equation","mean","average","decay"],"concepts":["rectangular_volume","linear_equation","arithmetic_mean","first_order"]}
+  ],
+  "links": [{"from":"rectangular_volume","to":"density","field":"volume_ml","unit":"mL"}]
+}
