@@ -39,3 +39,10 @@ class HybridTests(unittest.TestCase):
         for budget in range(1,7):
             result=HybridNetwork(self.r,Provider(),budget).ask('reaction optimization')
             self.assertLessEqual(result.calls,budget)
+    def test_explicit_interdisciplinary_parents(self):
+        self.r.register(Expert('general chemistry',frozenset({'chemistry','reaction','yield','kinetics'})))
+        h,=propose_hybrids(self.r,'Explain how mathematics and organic chemistry use optimization and kinetics to improve reaction yield.')
+        self.assertEqual(h.parents,('mathematics','organic chemistry'))
+    def test_explicit_name_without_keyword(self):
+        h,=propose_hybrids(self.r,'Mathematics and organic chemistry')
+        self.assertEqual(h.parents,('mathematics','organic chemistry'))
