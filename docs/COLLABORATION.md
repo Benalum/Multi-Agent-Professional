@@ -1,0 +1,2 @@
+# Independent reasoning prototype
+First pass isolates peer notes; second pass reviews a frozen snapshot of other successful first-pass findings. Failed first-pass experts are skipped. Total calls are bounded, including failures. The original sequential network remains available as a comparison baseline. All findings are unverified. Shared model errors may correlate; independent prompts are not independent evidence. No final synthesis, factual verification or real model experiment yet. Six deterministic tests added; CI confirmation required.
