@@ -23,8 +23,15 @@ class Registry:
         del self.experts[name]
     def route(self, question: str):
         words = set(re.findall(r'\w+', question.lower()))
-        matches = [(len(words & e.topics), e) for e in self.experts.values()]
-        return [e for score, e in sorted(matches, key=lambda x: (-x[0], -x[1].competency, x[1].name)) if score]
+        phrase = ' '.join(re.findall(r'\w+', question.lower()))
+        matches = []
+        for e in self.experts.values():
+            name = ' '.join(re.findall(r'\w+', e.name.lower()))
+            explicit = bool(name and (' '+name+' ') in (' '+phrase+' '))
+            score = len(words & e.topics)
+            if explicit or score:
+                matches.append((explicit, score, e))
+        return [e for _, _, e in sorted(matches, key=lambda x: (-x[0], -x[1], -x[2].competency, x[2].name))]
 
 class Provider(Protocol):
     def answer(self, expert: Expert, question: str, peer_notes: tuple[str, ...], max_tokens: int) -> str: ...
