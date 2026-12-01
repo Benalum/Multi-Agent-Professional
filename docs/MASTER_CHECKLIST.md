@@ -197,3 +197,10 @@ All requirements are pending until evidence is linked. Each requires an issue, i
 - [ ] MAP-15-10: Security and dependency review
 - [ ] MAP-15-11: Reproducible final benchmarks
 - [ ] MAP-15-12: User and developer docs
+
+## Interdisciplinary evolution
+- [ ] Validate temporary hybrid routing and bidirectional parent review.
+- [ ] Persist multi-parent graph and recurring interdisciplinary gaps.
+- [ ] Train intersection-specific adapters and compare six matched-budget baselines.
+- [ ] Enforce candidate quotas, independent promotion gates, retirement and rollback.
+See docs/HYBRID_PROFESSIONALS.md.
