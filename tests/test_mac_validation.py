@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from map_core.mac_validation import run, main
+from map_core.source_manifest import load_manifest, inspect
 
 
 class ValidationTests(unittest.TestCase):
@@ -41,10 +42,30 @@ class ValidationTests(unittest.TestCase):
             self.assertEqual(len(r['additional_acquisitions']),5)
 
     def test_live_success(self):
+        sources=load_manifest('examples/expansion_sources.json')
+        def runner(args,**kwargs):
+            if '--source' in args:
+                spec=sources[args[args.index('--source')+1]]
+                evidence=inspect(spec,('<p>'+spec['marker']+'</p>').encode())
+                json.dump(evidence,kwargs['stdout'])
+            return subprocess.CompletedProcess(args,0)
         with tempfile.TemporaryDirectory() as d:
-            r=run(d,True,runner=lambda args,**kw:subprocess.CompletedProcess(args,0))
+            r=run(d,True,runner=runner)
             self.assertEqual(r['status'],'development_checks_passed')
             self.assertEqual(len(r['additional_acquisitions']),5)
+            self.assertTrue(all(e['matching_paragraphs']==1 for e in r['additional_acquisitions'].values()))
+
+    def test_live_no_evidence(self):
+        sources=load_manifest('examples/expansion_sources.json')
+        def runner(args,**kwargs):
+            if '--source' in args:
+                spec=sources[args[args.index('--source')+1]]
+                json.dump(inspect(spec,b'<p>unrelated</p>'),kwargs['stdout'])
+            return subprocess.CompletedProcess(args,0)
+        with tempfile.TemporaryDirectory() as d:
+            r=run(d,True,runner=runner)
+            self.assertEqual(r['status'],'acquisition_attention_required')
+            self.assertEqual(r['additional_acquisitions']['linear_equation']['evidence_status'],'no_evidence_found')
 
     def test_cli(self):
         for status,code in [('development_checks_passed',0),('tests_failed',1)]:
