@@ -28,3 +28,11 @@ class CycleTests(unittest.TestCase):
     def test_overlap(self):
         with self.assertRaises(ValueError): cycle(self.d,[ExamItem('new',' D1 ','yes')],self.registry,self.p,model='fixture')
         self.assertEqual(self.p.calls,0)
+    def test_discovery_failure(self):
+        class Broken:
+            def answer(self,e,q,notes,tokens): raise RuntimeError('offline')
+        r=cycle(self.d,self.e,self.registry,Broken(),model='fixture')
+        self.assertEqual(r['status'],'discovery_failed')
+        self.assertEqual(r['provider_calls'],4)
+        self.assertEqual(set(r['failed_experts']),{'a','b'})
+        self.assertFalse(r['promotion_authorized'])
