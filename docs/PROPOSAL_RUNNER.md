@@ -1,0 +1,2 @@
+# Proposal experiment execution
+Runs the preflight plan with fixed pair membership, two individual baselines, repeated generalist and two independent plus two peer review plus one synthesis calls. Uses existing benchmark accounting and returns reports without promotion. Two fixture tests written, not executed. No live inference performed. Call allocations are not compute matched; provider token enforcement is trusted. Distinct exam hashes do not guarantee independence. Full CI pending.
