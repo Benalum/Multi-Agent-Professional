@@ -1,0 +1,2 @@
+# Proposal experiment preflight
+Plans two individual baselines, repeated generalist and five-call collaboration per pair/question. Rejects identical discovery and evaluation exam hashes, unknown/duplicate pairs and excessive call budgets. No inference or production mutation. Different hashes do not prove independent questions; semantic leakage checks remain necessary. Four tests written, not executed. Full CI still pending.
