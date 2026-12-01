@@ -1,4 +1,5 @@
 """Paired exact-match comparison with observed call and token reservations."""
+from collections import Counter
 from .evaluation import evaluate, normalize
 from .config import load_limits
 from . import Expert
@@ -14,13 +15,20 @@ class BudgetProvider:
         self.output_tokens=0
         self.measured_inputs=0
         self.measured_outputs=0
+        self.failures=Counter()
     def answer(self,expert,question,peer_notes,max_tokens):
         if type(max_tokens) is not int or not 1<=max_tokens<=self.tokens or self.remaining<=0:
             raise ValueError('benchmark budget exhausted')
         self.remaining-=1
         self.calls+=1
         self.reserved+=max_tokens
-        response=self.provider.answer(expert,question,peer_notes,max_tokens)
+        try:
+            response=self.provider.answer(expert,question,peer_notes,max_tokens)
+            if not isinstance(response,str) or not response.strip():
+                raise ValueError('invalid provider answer')
+        except Exception as exc:
+            self.failures[type(exc).__name__]+=1
+            raise
         usage=getattr(self.provider,'last_usage',None)
         if isinstance(usage,dict):
             for key, counter, measured in [('input_tokens','input_tokens','measured_inputs'),('output_tokens','output_tokens','measured_outputs')]:
@@ -36,12 +44,14 @@ def benchmark(items,provider,strategies,*,model,limits=None,seed=0,capture_answe
     reports={}
     for name,strategy in strategies.items():
         calls=reserved=0
+        failures=Counter()
         inputs=outputs=measured_inputs=measured_outputs=0
         def answer(question):
             nonlocal calls,reserved,inputs,outputs,measured_inputs,measured_outputs
             bounded=BudgetProvider(provider,settings['max_calls'],settings['max_tokens'])
             try: return strategy(bounded,question,settings)
             finally:
+                failures.update(bounded.failures)
                 calls+=bounded.calls
                 reserved+=bounded.reserved
                 inputs+=bounded.input_tokens
@@ -49,7 +59,8 @@ def benchmark(items,provider,strategies,*,model,limits=None,seed=0,capture_answe
                 measured_inputs+=bounded.measured_inputs
                 measured_outputs+=bounded.measured_outputs
         report=evaluate(items,answer,model=model,mode=name,limits=settings,seed=seed,capture_answers=capture_answers)
-        report.update(provider_calls=calls,reserved_output_tokens=reserved)
+        report.update(provider_calls=calls,reserved_output_tokens=reserved,
+                      provider_failures=sum(failures.values()),provider_failure_types=dict(failures))
         report.update(reported_input_tokens=inputs if measured_inputs else None,
                       reported_output_tokens=outputs if measured_outputs else None,
                       measured_input_calls=measured_inputs,measured_output_calls=measured_outputs)
