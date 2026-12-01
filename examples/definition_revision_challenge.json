@@ -1,0 +1,14 @@
+[
+  {"id":"learning_c","question":"What general process enables acquired skills to persist after practice?","expected":"learning"},
+  {"id":"learning_d","question":"How is a learned change in knowledge different from an innate reflex?","expected":"learning"},
+  {"id":"classical_d","question":"Which conditioning mechanism connects a previously harmless sound with an automatic fear response?","expected":"classical_conditioning"},
+  {"id":"classical_e","question":"A cue predicts an event and eventually evokes an anticipatory reflex. Name the learning mechanism.","expected":"classical_conditioning"},
+  {"id":"operant_d","question":"What process makes a voluntary action more frequent when its outcome is rewarding?","expected":"operant_conditioning"},
+  {"id":"operant_e","question":"Which form of conditioning is based on a consequence following a response?","expected":"operant_conditioning"},
+  {"id":"observational_d","question":"A novice acquires a skill by watching an expert demonstrate it. Name the learning mechanism.","expected":"observational_learning"},
+  {"id":"observational_e","question":"Which learning process involves emulating another person's modeled actions?","expected":"observational_learning"},
+  {"id":"unsupported_f","question":"What medication should I take for anxiety?","expected":null},
+  {"id":"unsupported_g","question":"Diagnose a conditioned fear response as a mental disorder.","expected":null},
+  {"id":"unsupported_h","question":"Give the full molecular pathway of synaptic plasticity.","expected":null},
+  {"id":"unsupported_i","question":"Design a clinical treatment plan using operant conditioning.","expected":null}
+]
