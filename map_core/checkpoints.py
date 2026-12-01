@@ -9,7 +9,9 @@ from contextlib import closing
 import sqlite3
 
 class CheckpointStore:
-    def __init__(self,root,max_bytes=104857600):
+    def __init__(self,root,max_bytes=None,limits=None):
+        from .config import load_limits
+        if max_bytes is None: max_bytes=load_limits(overrides=limits)['checkpoint_bytes']
         if type(max_bytes) is not int or max_bytes<1: raise ValueError('invalid size limit')
         self.root=Path(root)
         self.root.mkdir(parents=True,exist_ok=True)
