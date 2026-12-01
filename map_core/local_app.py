@@ -4,16 +4,21 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import subprocess
+import sys
+from contextlib import closing
+import sqlite3
 
 from .candidate_cache import get_candidate
 from .curriculum_revision import experiment
 from .definition_exam import evaluate
 from .education_feedback import objectives
 from .education_jobs import plan
+from .education_discovery import DiscoveryStore
 from .lesson_checkpoint import canonical, digest, save, restore
 from .profession_discovery import load_taxonomy
 from .profession_gaps import GapStore
-from .profession_network import configure, Professionals
+from .profession_network import configure, Professionals, read_json
 from .numerical_audit import audit
 from .recruitment import load_definitions, recruit
 
@@ -110,7 +115,7 @@ class LocalMAP:
                 'education_plan':plan(self.gaps,self.taxonomy,self.manifest,list(self.curricula)+list(candidates)),
                 'competency_verified':False,'promotion_authorized':False}
 
-    def cycle(self):
+    def cycle(self, *, discover=False, runner=subprocess.run):
         # Reevaluate existing candidates; never train on examination questions.
         state=self.status()
         evaluations={}
@@ -141,9 +146,52 @@ class LocalMAP:
         report={**state,'evaluations':evaluations,'numerical_evaluations':numerical_evaluations,'status':'research_cycle_complete',
                 'training_authorized':False}
         folder=Path(tempfile.mkdtemp(prefix='cycle-',dir=self.root))
+        if discover:
+            report['discovery_jobs']=self.discover_jobs(state,folder,runner)
         path=folder/'summary.json'
         path.write_text(json.dumps(report,indent=2),encoding='utf-8')
         return dict(report,report_path=str(path))
+
+    def discover_jobs(self,state,folder,runner):
+        database=self.root/'discovery.sqlite'
+        store=DiscoveryStore(database)
+        results=[]
+        attempted=0
+        candidates=state['numerical_professions']+list(state['definition_candidates'])
+        for job in state['education_plan']['jobs']:
+            if job['action']!='discover_academic_sources':
+                continue
+            with closing(sqlite3.connect(database)) as db:
+                row=db.execute('SELECT digest FROM discovery_reports WHERE job=? ORDER BY rowid DESC LIMIT 1',(job['job_id'],)).fetchone()
+            if row is not None:
+                saved=store.read(row[0])
+                if saved['job_id']==job['job_id'] and saved['profession']==job['profession'] and saved['status']=='review_required' and saved.get('training_authorized') is False and saved.get('promotion_authorized') is False:
+                    results.append({'profession':job['profession'],'status':'review_required','origin':'restored','report_sha256':row[0]})
+                    continue
+            if attempted>=2:
+                results.append({'profession':job['profession'],'status':'deferred_budget'})
+                continue
+            attempted+=1
+            log=folder/('discovery_'+job['profession']+'.log')
+            args=[sys.executable,'-m','map_core.education_discovery','--database',str(self.gaps.path),'--reports',str(database),'--taxonomy',str(self.taxonomy),'--manifest',str(self.manifest),'--profession',job['profession'],'--execute']
+            for name in candidates:
+                args.extend(['--candidate',name])
+            entry={'profession':job['profession'],'origin':'executed','log':str(log)}
+            try:
+                with log.open('x',encoding='utf-8') as stream:
+                    done=runner(args,stdout=stream,stderr=subprocess.STDOUT,timeout=60,check=False)
+                entry['exit_code']=done.returncode
+                saved=read_json(log)
+                key=saved.pop('report_sha256')
+                if store.read(key)!=saved or saved['job_id']!=job['job_id'] or saved['profession']!=job['profession'] or saved.get('training_authorized') is not False or saved.get('promotion_authorized') is not False:
+                    raise ValueError('unexpected persisted discovery report')
+                entry['report_sha256']=key
+                entry['status']=saved['status'] if done.returncode==0 or saved['status'] in ('no_candidates','discovery_failed') else 'discovery_failed'
+            except (OSError,ValueError,KeyError,TypeError,subprocess.TimeoutExpired) as exc:
+                entry['status']='discovery_attention_required'
+                entry['error_type']=type(exc).__name__
+            results.append(entry)
+        return results
 
 
 def main():
@@ -156,7 +204,8 @@ def main():
     ask.add_argument('question')
     ask.add_argument('--values',help='JSON object of numerical quantities in curriculum units')
     sub.add_parser('status')
-    sub.add_parser('cycle')
+    cycle=sub.add_parser('cycle')
+    cycle.add_argument('--discover',action='store_true',help='execute up to two metadata searches, reusing saved successes')
     sub.add_parser('demo')
     a=p.parse_args()
     app=LocalMAP(a.root,a.examples,a.catalog)
@@ -165,7 +214,7 @@ def main():
     elif a.command=='status':
         report=app.status()
     elif a.command=='cycle':
-        report=app.cycle()
+        report=app.cycle(discover=a.discover)
     else:
         report={'density':app.ask('Find density from sample mass and volume',{'mass_g':81,'volume_ml':30}),
                 'psychology':app.ask('How does classical conditioning associate stimuli?'),
