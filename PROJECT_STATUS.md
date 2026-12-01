@@ -4,3 +4,5 @@ Implemented prototypes: registry/routing, chemistry roles, local Ollama interfac
 Remaining gates: core issue #2 budget enforcement and coverage, branch review and merge, protected evaluator isolation, authenticated reviews, live provider validation, actual training and deployment. Do not mark scientific requirements complete from mocks.
 
 Benchmark prototypes now include four architectures, token accounting, paired statistics, corrected comparisons and Pareto optimization. Budget sweep prototype and four new tests await CI. No live model results. Core PR and stacked development PR remain subject to review and merge gates.
+
+CI 46564941655 logs verify 128 passing tests, 91% combined coverage, 912 statements and 298 branches. Four loopback HTTP fixture tests added; pending CI. These exercise real HTTP transport, not a real Ollama model. Core and stacked PRs remain unmerged.
