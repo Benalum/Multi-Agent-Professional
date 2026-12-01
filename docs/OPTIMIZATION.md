@@ -1,0 +1,2 @@
+# Exploratory optimization
+Pareto frontier over accuracy (maximize) and sum of reported input/output tokens (minimize). Excludes incomplete accounting. Use only comparable reports from the same benchmark; function does not independently validate exam identity. Tokens are a proxy, not compute or energy. No statistical uncertainty in dominance, no production mutation or promotion. Four synthetic tests. Prior CI 46564606629 passed 116 tests.
