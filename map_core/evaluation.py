@@ -28,22 +28,29 @@ def evaluate(items, answer, *, model, mode, limits=None, seed=0):
         raise ValueError('invalid run metadata')
     effective=load_limits(overrides=limits)
     correct=abstained=errors=0
+    outcomes=[]
     start=time.monotonic()
     for item in items:
+        outcome='incorrect'
         try:
             # Never pass expected answers or identifiers to the candidate.
             response=answer(item.question)
             if response is None or isinstance(response,str) and not response.strip():
                 abstained+=1
+                outcome='abstained'
             elif not isinstance(response,str):
                 errors+=1
+                outcome='error'
             elif normalize(response)==normalize(item.expected):
                 correct+=1
+                outcome='correct'
         except Exception:
             errors+=1
+            outcome='error'
+        outcomes.append(outcome)
     return {'exam_sha256':exam_digest(items),'model':model,'mode':mode,'limits':effective,
             'seed_label':seed,'total':len(items),'correct':correct,'abstained':abstained,'errors':errors,
-            'accuracy':correct/len(items),'coverage':(len(items)-abstained-errors)/len(items),
+            'outcomes':outcomes,'accuracy':correct/len(items),'coverage':(len(items)-abstained-errors)/len(items),
             'elapsed_seconds':time.monotonic()-start,'scoring':'normalized_exact_match'}
 
 def compare(baseline,candidate):
