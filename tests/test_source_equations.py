@@ -32,3 +32,31 @@ class EquationTests(unittest.TestCase):
         with self.assertRaises(ValueError): inspect_equations('unknown',b'')
     def test_sections(self):
         self.assertEqual(set(SECTIONS),{'density','moles','gibbs','ideal_gas','molarity','calorimetry','half_life'})
+    def test_format_wrappers(self):
+        raw=b'<math><mstyle><mi>M</mi><mo>=</mo><mspace width="1em"/><mfrac><mtext>mol solute</mtext><mtext>L solution</mtext></mfrac></mstyle></math>'
+        r=inspect_equations('molarity',raw)
+        self.assertEqual(r['equation_candidates'],['M=(mol solute)/(L solution)'])
+        self.assertEqual(r['diagnostics']['math_elements'],1)
+    def test_annotation_not_part_of_equation(self):
+        raw=b'<math><semantics><mrow><mi>x</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x=y</annotation></semantics></math>'
+        r=inspect_equations('density',raw)
+        self.assertEqual(r['equation_candidates'],['x=y'])
+        self.assertEqual(r['diagnostics']['annotations'],1)
+    def test_alttext(self):
+        r=inspect_equations('density',b'<math alttext="d=m/V"><unsupported/></math>')
+        self.assertEqual(r['alternate_candidates'],[{'format':'math_alttext','text':'d=m/V'}])
+        self.assertEqual(r['status'],'review_required')
+        self.assertEqual(r['diagnostics']['unsupported_tags'],{'unsupported':1})
+    def test_tex_script(self):
+        raw=b'<script type="math/tex; mode=display">M=n/V</script><script>bad=1</script>'
+        r=inspect_equations('molarity',raw)
+        self.assertEqual(r['alternate_candidates'],[{'format':'tex','text':'M=n/V'}])
+        self.assertFalse(r['training_authorized'])
+    def test_no_math_diagnostics(self):
+        r=inspect_equations('molarity',b'<span data-mathml="encoded">M=n/V</span>')
+        self.assertEqual(r['diagnostics']['math_elements'],0)
+        self.assertEqual(r['diagnostics']['data_mathml_attributes'],1)
+        self.assertEqual(r['status'],'no_equations_found')
+    def test_hidden_alternatives(self):
+        raw=b'<template><math alttext="x=y"/><script type="math/tex">x=y</script></template>'
+        self.assertFalse(inspect_equations('molarity',raw)['alternate_candidates'])
