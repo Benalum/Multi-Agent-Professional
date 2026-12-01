@@ -19,7 +19,8 @@ def review(run, *, minimum_gain=.05, alpha=.05):
             stats['adjusted_p']=min(1,stats['mcnemar_exact_p']*comparisons)
             stats['call_delta']=candidate['provider_calls']-baseline['provider_calls']
             evidence[name]=stats
-        passed=all(e['accuracy_delta']>=minimum_gain and e['adjusted_p']<=alpha and e['bootstrap_95_interval'][0]>0 for e in evidence.values())
+        failed_modes=[name for name,report in reports.items() if report['errors']]
+        passed=not failed_modes and all(e['accuracy_delta']>=minimum_gain and e['adjusted_p']<=alpha and e['bootstrap_95_interval'][0]>0 for e in evidence.values())
         results.append({'professionals':experiment['professionals'],'comparisons':evidence,
-                        'status':'replication_candidate' if passed else 'insufficient_evidence'})
+                        'failed_modes':failed_modes,'status':'invalid_experiment' if failed_modes else 'replication_candidate' if passed else 'insufficient_evidence'})
     return {'results':results,'minimum_gain':minimum_gain,'alpha':alpha,'promotion_authorized':False}
