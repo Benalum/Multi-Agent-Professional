@@ -12,6 +12,7 @@ from .profession_gaps import GapStore
 from .education_jobs import plan as plan_education
 from .definition_exam import evaluate as evaluate_definition
 from .education_feedback import objectives as education_objectives
+from .curriculum_revision import experiment as revise_curriculum
 from .source_manifest import load_manifest, validate
 from .lesson_checkpoint import digest
 
@@ -53,6 +54,7 @@ def run(output, live=False, *, runner=subprocess.run):
     local_ok=(local_ok and jobs.get('neuroscience',{}).get('action')=='discover_academic_sources' and jobs.get('psychology',{}).get('action')=='evaluate_research_candidate')
     report['definition_benchmarks']={name:evaluate_definition('examples/psychology_definitions.json',name,directory/'candidates','examples/definition_development_exam.json') for name in report['recruitment']['candidates']}
     report['education_feedback']={name:education_objectives(benchmark,'examples/psychology_definitions.json') for name,benchmark in report['definition_benchmarks'].items()}
+    report['curriculum_revisions']={name:revise_curriculum('examples/psychology_definitions.json','examples/psychology_definitions_v2.json',name,directory/'candidates','examples/definition_development_exam.json','examples/definition_revision_challenge.json') for name in report['recruitment']['candidates']}
     # Report competency failures honestly; this is a software smoke test, not a deployment gate.
     report['competency_verified']=False
     if not local_ok:
