@@ -30,7 +30,7 @@ class BudgetProvider:
                     setattr(self,measured,getattr(self,measured)+1)
         return response
 
-def benchmark(items,provider,strategies,*,model,limits=None,seed=0):
+def benchmark(items,provider,strategies,*,model,limits=None,seed=0,capture_answers=False):
     items=tuple(items)
     settings=load_limits(overrides=limits)
     reports={}
@@ -48,7 +48,7 @@ def benchmark(items,provider,strategies,*,model,limits=None,seed=0):
                 outputs+=bounded.output_tokens
                 measured_inputs+=bounded.measured_inputs
                 measured_outputs+=bounded.measured_outputs
-        report=evaluate(items,answer,model=model,mode=name,limits=settings,seed=seed)
+        report=evaluate(items,answer,model=model,mode=name,limits=settings,seed=seed,capture_answers=capture_answers)
         report.update(provider_calls=calls,reserved_output_tokens=reserved)
         report.update(reported_input_tokens=inputs if measured_inputs else None,
                       reported_output_tokens=outputs if measured_outputs else None,
