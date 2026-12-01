@@ -1,0 +1,2 @@
+# Collaboration experiment proposals
+Read-only ranked proposals from trusted relationship graph. Defaults: three candidates, five percentage points oracle gain, caller adjustable; provisional ceiling 32. No actual execution, routing change or promotion. Local isolated unittest discovery ran 11 tests (8 relationship, 3 proposal), all passed in 0.002s. Local source blob 421aeb4ae82f705ec66c919d32efff7b073f98fc; test blob 68334b1b87f979142e1c561a129825d27cb55da2. Full CI pending. Synthetic fixtures only; oracle gain is not observed collaboration improvement.
