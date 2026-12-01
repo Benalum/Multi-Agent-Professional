@@ -1,0 +1,3 @@
+ # Integrated local prototype
+
+Run `python -m map_core --model qwen3:8b --mode hybrid --database map.sqlite --max-calls 7 "reaction optimization"` with a locally installed Ollama model. Modes: sequential, collaborative, hybrid. Non-sequential modes reserve one call for synthesis when budget exceeds one. The database loads existing nonempty snapshots or seeds defaults; intentionally empty snapshots are currently reseeded. All output remains unverified. No real inference, training, hard token/compute enforcement or factual verification demonstrated. CI run 46561420432 passed the preceding hybrid suite (31 tests); seven new tests require confirmation. Draft PR #4 remains unmerged.
