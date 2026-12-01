@@ -1,0 +1,42 @@
+[
+  {
+    "identifier": "dev01",
+    "question": "Mathematics and organic chemistry: an irreversible first-order network has A to B at 0.20/min, A to C at 0.10/min, and B to D at 0.30/min. Initially only A is present. At what time does B reach its maximum concentration? A: 1.67 min; B: 2.50 min; C: 3.33 min; D: 6.67 min. Answer only A, B, C or D.",
+    "expected": "C"
+  },
+  {
+    "identifier": "dev02",
+    "question": "Mathematics and organic chemistry: competing instantaneous rates are rP=2[A]^2 and rS=3[A], with concentrations in the stated units. For positive [A], what minimum concentration gives instantaneous selectivity rP/(rP+rS) of at least 0.80? A: 1.5; B: 3; C: 6; D: 12. Answer only A, B, C or D.",
+    "expected": "C"
+  },
+  {
+    "identifier": "dev03",
+    "question": "Mathematics and organic chemistry: a fitted yield surface is Y=80-2(x-3)^2-(y-4)^2, with x,y nonnegative and x+y<=5. Which point maximizes this fitted function on the feasible region? A: (1,4); B: (2,3); C: (7/3,8/3); D: (3,2). Answer only A, B, C or D.",
+    "expected": "C"
+  },
+  {
+    "identifier": "dev04",
+    "question": "Mathematics and organic chemistry: irreversible consecutive first-order reactions A to B to C have rate constants 0.20/min and 0.50/min respectively. Initially only A is present. Approximately when does B peak? A: 3.05 min; B: 5.00 min; C: 2.00 min; D: 1.83 min. Answer only A, B, C or D.",
+    "expected": "A"
+  },
+  {
+    "identifier": "dev05",
+    "question": "Physical chemistry: at 298 K a reaction has standard delta G=-5.0 kJ/mol and reaction quotient Q=100. Use R=8.314 J/mol/K and delta G=delta G standard + RT ln Q. What is the approximate actual delta G? A: -16.4 kJ/mol; B: -6.4 kJ/mol; C: +6.4 kJ/mol; D: +16.4 kJ/mol. Answer only A, B, C or D.",
+    "expected": "C"
+  },
+  {
+    "identifier": "dev06",
+    "question": "General chemistry: 100 mL of buffer contains 0.020 mol weak acid HA and 0.030 mol A-minus. Add 0.010 mol HCl; assume complete neutralization, negligible volume change and ideal Henderson-Hasselbalch behavior. If pKa=4.76, what is the resulting pH? A: 4.58; B: 4.76; C: 4.94; D: 5.06. Answer only A, B, C or D.",
+    "expected": "A"
+  },
+  {
+    "identifier": "dev07",
+    "question": "Analytical chemistry: 25.00 mL of 0.100 M monoprotic weak acid is titrated with 0.200 M NaOH. At equivalence, assuming additive volumes and complete neutralization, what is the formal concentration of the conjugate base? A: 0.0500 M; B: 0.0667 M; C: 0.100 M; D: 0.133 M. Answer only A, B, C or D.",
+    "expected": "B"
+  },
+  {
+    "identifier": "dev08",
+    "question": "Physical chemistry: in a closed ideal gas mixture at fixed temperature and volume, the equilibrium A(g) reversible to 2B(g) has Kp=4 when pressures are expressed relative to 1 bar. Initially pA=1 bar and pB=0. Which equilibrium pB is correct? A: 0.50 bar; B: 1.00 bar; C: 1.236 bar; D: 2.00 bar. Answer only A, B, C or D.",
+    "expected": "C"
+  }
+]
