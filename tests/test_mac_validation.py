@@ -31,6 +31,8 @@ class ValidationTests(unittest.TestCase):
             self.assertEqual(r['definition_benchmarks']['psychology']['total'],16)
             self.assertEqual(r['education_feedback']['psychology']['objectives'][0]['action'],'improve_scope_rejection')
             self.assertFalse(r['education_feedback']['psychology']['training_authorized'])
+            self.assertEqual(set(r['curriculum_revisions']),{'psychology','behavioral_psychology'})
+            self.assertTrue(all(not revision['promotion_authorized'] for revision in r['curriculum_revisions'].values()))
             self.assertFalse(r['competency_verified'])
             self.assertFalse(r['promotion_authorized'])
 
