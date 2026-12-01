@@ -24,6 +24,9 @@ class ValidationTests(unittest.TestCase):
             self.assertEqual(r['followup_recruitment']['candidates']['psychology']['origin'],'restored')
             self.assertIn('neuroscience',r['followup_recruitment']['unresolved'])
             self.assertEqual(r['gap_priorities']['historical_gaps'][0]['distinct_requests'],2)
+            jobs={j['profession']:j for j in r['education_plan']['jobs']}
+            self.assertEqual(jobs['neuroscience']['action'],'discover_academic_sources')
+            self.assertEqual(jobs['psychology']['action'],'evaluate_research_candidate')
             self.assertFalse(r['promotion_authorized'])
 
     def test_failed_gate(self):
