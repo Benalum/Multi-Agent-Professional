@@ -14,7 +14,9 @@ class Assignment:
     digest: str | None
 
 class EducationStore:
-    def __init__(self,path):
+    def __init__(self,path,limits=None):
+        from .config import load_limits
+        self.limits=load_limits(overrides=limits)
         self.path=path
         with closing(sqlite3.connect(path)) as db, db:
             db.execute("""CREATE TABLE IF NOT EXISTS curriculum (
@@ -32,7 +34,7 @@ class EducationStore:
     def fingerprint(self,expert,publication,topic,content):
         if publication.status != 'license_review_required':
             raise ValueError('publication not eligible for review')
-        if not isinstance(content,bytes) or not 0<len(content)<=20*1024*1024:
+        if not isinstance(content,bytes) or not 0<len(content)<=self.limits['document_bytes']:
             raise ValueError('invalid content size')
         digest=hashlib.sha256(content).hexdigest()
         with closing(sqlite3.connect(self.path)) as db, db:
@@ -51,7 +53,8 @@ class EducationStore:
     def unique_content(self,expert):
         return frozenset(a.digest for a in self.transcript(expert) if a.digest)
 
-def plan_curriculum(store,expert,publications,limit=10):
+def plan_curriculum(store,expert,publications,limit=None):
+    if limit is None: limit=store.limits['curriculum_assignments']
     if type(limit) is not int or not 0<=limit<=50:
         raise ValueError('invalid assignment limit')
     count=0
