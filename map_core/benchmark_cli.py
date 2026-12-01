@@ -53,6 +53,7 @@ def main():
     p.add_argument('--exam',required=True)
     p.add_argument('--config')
     p.add_argument('--port',type=int,default=11434)
+    p.add_argument('--capture-answers',action='store_true',help='Include final model answers in private local development report')
     a=p.parse_args()
     settings=load_limits(a.config)
     with Path(a.exam).open('rb') as f:
@@ -61,7 +62,7 @@ def main():
     items=[ExamItem(**item) for item in json.loads(raw)]
     if not 1<=len(items)<=1000: p.error('exam must contain 1 to 1000 items')
     provider=OllamaProvider(a.model,a.port,settings['timeout_seconds'],settings['max_context_chars'],settings['response_bytes'])
-    print(json.dumps(summarize(benchmark(items,provider,strategies(),model=a.model,limits=settings)),indent=2))
+    print(json.dumps(summarize(benchmark(items,provider,strategies(),model=a.model,limits=settings,capture_answers=a.capture_answers)),indent=2))
     return 0
 
 if __name__=='__main__': raise SystemExit(main())
