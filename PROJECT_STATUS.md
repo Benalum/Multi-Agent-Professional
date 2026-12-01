@@ -6,3 +6,5 @@ Remaining gates: core issue #2 budget enforcement and coverage, branch review an
 Benchmark prototypes now include four architectures, token accounting, paired statistics, corrected comparisons and Pareto optimization. Budget sweep prototype and four new tests await CI. No live model results. Core PR and stacked development PR remain subject to review and merge gates.
 
 CI 46564941655 logs verify 128 passing tests, 91% combined coverage, 912 statements and 298 branches. Four loopback HTTP fixture tests added; pending CI. These exercise real HTTP transport, not a real Ollama model. Core and stacked PRs remain unmerged.
+
+Integrated evolutionary cycle now includes fail-closed discovery provider error handling. 161 tests written by cumulative count; last confirmed full CI remains 128 tests and 91% coverage. Latest tests not executed in this session. Direct git clone attempted and failed DNS resolution; connector CI lookup returned no runs for 7184630161e399daa57041885617bb77e3599aac. No live inference or merge. Discovery failure stops downstream experiments rather than treating transport errors as knowledge gaps.
