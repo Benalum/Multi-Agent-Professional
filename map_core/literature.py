@@ -46,18 +46,21 @@ def parse_work(work):
     return Publication(identifier,title,doi,license,url,status,datetime.now(timezone.utc).isoformat())
 
 class OpenAlex:
-    def __init__(self):
+    def __init__(self, limits=None):
+        from .config import load_limits
+        self.limits = load_limits(overrides=limits)
         self.opener = build_opener(NoRedirect())
-    def search(self, query, limit=10):
+    def search(self, query, limit=None):
+        if limit is None: limit = self.limits['literature_results']
         if not isinstance(query,str) or not query.strip() or len(query)>500:
             raise ValueError('invalid query')
         if type(limit) is not int or not 1<=limit<=50:
             raise ValueError('invalid limit')
         params = urlencode({'search':query,'per_page':limit,'select':'id,title,doi,is_retracted,is_pulled,best_oa_location'})
         request = Request('https://api.openalex.org/works?'+params,headers={'Accept':'application/json'})
-        with self.opener.open(request,timeout=20) as response:
-            raw=response.read(2000001)
-        if len(raw)>2000000: raise ValueError('metadata response too large')
+        with self.opener.open(request,timeout=self.limits['metadata_timeout_seconds']) as response:
+            raw=response.read(self.limits['metadata_bytes']+1)
+        if len(raw)>self.limits['metadata_bytes']: raise ValueError('metadata response too large')
         works=json.loads(raw)['results']
         if not isinstance(works,list) or len(works)>limit: raise ValueError('unexpected result count')
         return tuple(parse_work(w) for w in works)
