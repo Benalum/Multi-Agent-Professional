@@ -1,0 +1,3 @@
+# Literature discovery prototype
+OpenAlex metadata API: https://help.openalex.org/data/works/attributes/ and https://help.openalex.org/data/works/open-access/.
+Bounded metadata search, retraction/withdrawal screening, DOI normalization and SQLite upsert by OpenAlex ID. License metadata is not legal approval: even CC BY or CC0 candidates require separate verification. No full text download, peer review verification, training or automatic promotion. Unknown flags fail closed for candidate eligibility. The catalog stores latest metadata, not immutable history; DOI-level cross-ID deduplication and specialty assignment remain pending. No live API integration tested; eight tests use synthetic data or mocked HTTP. Previous integrated suite passed CI run 46561562898 (38 tests).
