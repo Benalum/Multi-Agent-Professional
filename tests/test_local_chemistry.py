@@ -52,3 +52,11 @@ class OllamaTests(unittest.TestCase):
     def test_invalid_config(self):
         with self.assertRaises(ValueError): OllamaProvider('x', port=0)
         with self.assertRaises(ValueError): OllamaProvider('x', timeout=float('nan'))
+    def test_critical_peer_review_prompt(self):
+        self.respond()
+        self.ask()
+        payload=json.loads(self.provider.opener.open.call_args.args[0].data)
+        self.assertIn('Critically assess',payload['messages'][0]['content'])
+        self.provider.answer(self.expert,'mole',(),8)
+        payload=json.loads(self.provider.opener.open.call_args.args[0].data)
+        self.assertNotIn('Critically assess',payload['messages'][0]['content'])
