@@ -1,0 +1,63 @@
+"""One-command local research validation; live acquisition is opt-in."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from .profession_network import train, read_json
+from .shared_knowledge import KnowledgeStore, import_network
+from .recruitment import recruit
+from .source_manifest import load_manifest
+
+
+def run(output, live=False, *, runner=subprocess.run):
+    root=Path(output)
+    root.mkdir(parents=True,exist_ok=True)
+    directory=Path(tempfile.mkdtemp(prefix='validation-',dir=root))
+    report={'directory':str(directory),'training_authorized':False,'promotion_authorized':False}
+    def finish(status):
+        report['status']=status
+        (directory/'summary.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+        return report
+    def command(name,args,timeout):
+        path=directory/(name+'.log')
+        try:
+            with path.open('x',encoding='utf-8') as log:
+                result=runner([sys.executable,*args],stdout=log,stderr=subprocess.STDOUT,timeout=timeout,check=False)
+            return {'exit_code':result.returncode,'log':str(path)}
+        except subprocess.TimeoutExpired:
+            return {'status':'timed_out','log':str(path)}
+    report['tests']=command('tests',['-m','unittest','discover','-s','tests','-v'],120)
+    if report['tests'].get('exit_code')!=0:
+        return finish('tests_failed')
+    config='examples/professions_extended.json'
+    network,models=train(config,directory)
+    report['models']=models
+    report['knowledge']=import_network(KnowledgeStore(directory/'knowledge.sqlite'),config)
+    report['collaboration']=network.plan(read_json('examples/profession_plan.json'))
+    report['physics']=network.ask('Find final velocity after constant acceleration given initial velocity and time',{'initial_velocity_m_s':2,'acceleration_m_s2':3,'time_s':4})
+    report['recruitment']=recruit('How does classical conditioning associate stimuli?', 'examples/profession_taxonomy.json',list(network.students),'examples/psychology_definitions.json',directory)
+    local_ok=(report['collaboration']['status']=='candidate_answer' and report['collaboration']['answer']['value']==2.7 and report['physics']['status']=='candidate_answer' and report['physics']['answer']['value']==14 and all(report['recruitment']['candidates'].get(name,{}).get('answer',{}).get('concept')=='classical_conditioning' for name in ('psychology','behavioral_psychology')))
+    if not local_ok:
+        return finish('development_check_failed')
+    if live:
+        report['chemistry_acquisition']=command('chemistry',['-m','map_core.knowledge_cycle','--execute','--output',str(directory)],600)
+        sources=load_manifest('examples/expansion_sources.json')
+        report['additional_acquisitions']={name:command(name,['-m','map_core.source_manifest','--manifest','examples/expansion_sources.json','--source',name,'--execute'],60) for name in sources}
+        if report['chemistry_acquisition'].get('exit_code')!=0 or any(r.get('exit_code')!=0 for r in report['additional_acquisitions'].values()):
+            return finish('acquisition_attention_required')
+    return finish('development_checks_passed')
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--output',default='local_runs')
+    p.add_argument('--live',action='store_true')
+    a=p.parse_args()
+    result=run(a.output,a.live)
+    print(json.dumps(result,indent=2))
+    return 0 if result['status']=='development_checks_passed' else 1
+
+
+if __name__=='__main__': raise SystemExit(main())
