@@ -1,0 +1,2 @@
+# Local training readiness
+Dry-run MLX plan validates local model directory, train/validation file presence, separate new output directory and provisional hyperparameter bounds. No subprocess, download, adapter training or authorization. JSONL contents and dataset provenance are not validated by this planner. MLX compatibility and invocation remain unverified. Iteration, batch and learning-rate defaults and ceilings must be integrated into central configuration before execution. Six synthetic tests added. Prior lifecycle suite passed CI 46562785356 (94 tests).
