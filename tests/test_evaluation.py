@@ -39,3 +39,15 @@ class EvaluationTests(unittest.TestCase):
         self.items[0]=ExamItem('1','first','C')
         b=self.run_exam(lambda q:'A')
         with self.assertRaises(ValueError): compare(a,b)
+    def test_capture_answers_opt_in(self):
+        baseline=self.run_exam(lambda q:'A.')
+        audited=self.run_exam(lambda q:'A.',capture_answers=True)
+        self.assertNotIn('answers',baseline)
+        self.assertEqual(audited['accuracy'],baseline['accuracy'])
+        self.assertEqual(audited['answers'][0],{'identifier':'1','answer':'A.','outcome':'incorrect'})
+    def test_capture_does_not_reuse_failed_answer(self):
+        def answer(q):
+            if q=='second': raise RuntimeError('failure')
+            return 'A'
+        report=self.run_exam(answer,capture_answers=True)
+        self.assertEqual(report['answers'][1],{'identifier':'2','answer':None,'outcome':'error'})
