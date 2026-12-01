@@ -1,0 +1,9 @@
+{
+  "records": [
+    {"concept":"learning","statement":"Learning is a change in knowledge or behavior resulting from experience.","source":"https://openstax.org/books/psychology-2e/pages/6-1-what-is-learning","phrases":["define learning from experience","what is learning in psychology","learning change behavior experience"]},
+    {"concept":"classical_conditioning","statement":"Classical conditioning is learning an association between stimuli, so a previously neutral stimulus can elicit a learned response.","source":"https://openstax.org/books/psychology-2e/pages/6-2-classical-conditioning","phrases":["define classical conditioning association stimuli","explain pavlovian conditioned response","classical conditioning neutral stimulus"]},
+    {"concept":"operant_conditioning","statement":"Operant conditioning is learning through consequences of behavior, including reinforcement and punishment.","source":"https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning","phrases":["define operant conditioning behavior consequences","explain operant conditioning reinforcement punishment","operant learning behavior consequence"]},
+    {"concept":"observational_learning","statement":"Observational learning occurs when an individual acquires knowledge or behavior by observing others.","source":"https://openstax.org/books/psychology-2e/pages/6-1-what-is-learning","phrases":["define observational learning watching others","learning by observing behavior of others","observational learning imitation"]}
+  ],
+  "professions": {"psychology":["learning","classical_conditioning","operant_conditioning","observational_learning"],"behavioral_psychology":["classical_conditioning","operant_conditioning","observational_learning"]}
+}

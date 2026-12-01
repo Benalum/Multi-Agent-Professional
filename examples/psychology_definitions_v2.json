@@ -1,0 +1,72 @@
+{
+  "records": [
+    {
+      "concept": "learning",
+      "statement": "Learning is a change in knowledge or behavior resulting from experience.",
+      "source": "https://openstax.org/books/psychology-2e/pages/6-1-what-is-learning",
+      "phrases": [
+        "define learning from experience",
+        "what is learning in psychology",
+        "learning change behavior experience",
+        "acquisition of skills and information through practice",
+        "lasting modification from interactions with environment",
+        "distinguish acquired knowledge from innate reflexes"
+      ]
+    },
+    {
+      "concept": "classical_conditioning",
+      "statement": "Classical conditioning is learning an association between stimuli, so a previously neutral stimulus can elicit a learned response.",
+      "source": "https://openstax.org/books/psychology-2e/pages/6-2-classical-conditioning",
+      "phrases": [
+        "define classical conditioning association stimuli",
+        "explain pavlovian conditioned response",
+        "classical conditioning neutral stimulus",
+        "paired signals elicit automatic reflexive reactions",
+        "association of conditioned and unconditioned cues",
+        "learned anticipatory reaction to paired cues",
+        "respondent conditioning involuntary reflex after stimulus pairing"
+      ]
+    },
+    {
+      "concept": "operant_conditioning",
+      "statement": "Operant conditioning is learning through consequences of behavior, including reinforcement and punishment.",
+      "source": "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning",
+      "phrases": [
+        "define operant conditioning behavior consequences",
+        "explain operant conditioning reinforcement punishment",
+        "operant learning behavior consequence",
+        "voluntary action shaped by subsequent outcomes",
+        "reward strengthens a response and penalty weakens it",
+        "instrumental learning consequences alter response frequency",
+        "contingent outcomes change probability of future actions"
+      ]
+    },
+    {
+      "concept": "observational_learning",
+      "statement": "Observational learning occurs when an individual acquires knowledge or behavior by observing others.",
+      "source": "https://openstax.org/books/psychology-2e/pages/6-1-what-is-learning",
+      "phrases": [
+        "define observational learning watching others",
+        "learning by observing behavior of others",
+        "observational learning imitation",
+        "acquire skills by emulating a demonstrator",
+        "social modeling vicarious acquisition without direct practice",
+        "copying another individual after exposure to a demonstration",
+        "attention and retention support reproduction of modeled actions"
+      ]
+    }
+  ],
+  "professions": {
+    "psychology": [
+      "learning",
+      "classical_conditioning",
+      "operant_conditioning",
+      "observational_learning"
+    ],
+    "behavioral_psychology": [
+      "classical_conditioning",
+      "operant_conditioning",
+      "observational_learning"
+    ]
+  }
+}

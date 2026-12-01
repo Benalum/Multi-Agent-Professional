@@ -1,0 +1,4 @@
+[
+  {"id":"volume","profession":"mathematics","concept":"rectangular_volume","question":"Find the rectangular solid volume from length width and height","values":{"length_cm":2,"width_cm":3,"height_cm":5},"inputs":{}},
+  {"id":"density","profession":"chemistry","concept":"density","question":"Determine material density from mass and volume","values":{"mass_g":81},"inputs":{"volume_ml":"volume"}}
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "id": "velocity",
+    "question": "Determine final velocity from initial velocity elapsed time and constant acceleration",
+    "values": {
+      "initial_velocity_m_s": 2,
+      "acceleration_m_s2": 3,
+      "time_s": 4
+    },
+    "expected": {
+      "concept": "constant_acceleration",
+      "value": 14,
+      "unit": "m/s"
+    }
+  },
+  {
+    "id": "displacement",
+    "question": "What is the signed displacement given initial velocity constant acceleration and elapsed time",
+    "values": {
+      "initial_velocity_m_s": 2,
+      "acceleration_m_s2": 3,
+      "time_s": 4
+    },
+    "expected": {
+      "concept": "constant_acceleration_displacement",
+      "value": 32,
+      "unit": "m"
+    }
+  },
+  {
+    "id": "gas",
+    "question": "Find the ideal gas pressure using the specified temperature volume and moles",
+    "values": {
+      "moles": 1,
+      "temperature_k": 300,
+      "volume_l": 10
+    },
+    "expected": {
+      "concept": "ideal_gas",
+      "value": 2.49433878,
+      "unit": "bar"
+    }
+  },
+  {
+    "id": "unknown",
+    "question": "Explain quantum entanglement",
+    "values": {},
+    "expected": null
+  },
+  {
+    "id": "invalid",
+    "question": "Find final velocity using constant acceleration and a negative elapsed time",
+    "values": {
+      "initial_velocity_m_s": 2,
+      "acceleration_m_s2": 3,
+      "time_s": -4
+    },
+    "expected": null
+  }
+]

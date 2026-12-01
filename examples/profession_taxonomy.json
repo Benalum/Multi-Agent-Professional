@@ -1,0 +1,23 @@
+[
+  {"id":"formal_sciences","parents":[],"terms":["formal science","formal sciences"],"role":"coordinator","sources":[]},
+  {"id":"natural_sciences","parents":[],"terms":["natural science","natural sciences"],"role":"coordinator","sources":[]},
+  {"id":"behavioral_sciences","parents":[],"terms":["behavioral science","social science","behavioral sciences","social sciences"],"role":"coordinator","sources":[]},
+  {"id":"applied_sciences","parents":[],"terms":["applied science","applied sciences"],"role":"coordinator","sources":[]},
+  {"id":"mathematics","parents":["formal_sciences"],"terms":["mathematics","algebra","geometry","linear equation"],"role":"specialist","sources":["linear_equation"]},
+  {"id":"statistics","parents":["mathematics"],"terms":["statistics","confidence interval","hypothesis test"],"role":"specialist","sources":[]},
+  {"id":"chemistry","parents":["natural_sciences"],"terms":["chemistry","molarity","density","gibbs","molar mass"],"role":"specialist","sources":["molarity"]},
+  {"id":"organic_chemistry","parents":["chemistry"],"terms":["organic chemistry","organic reaction","alkene"],"role":"specialist","sources":[]},
+  {"id":"physics","parents":["natural_sciences"],"terms":["physics","force","acceleration","velocity"],"role":"specialist","sources":["constant_acceleration"]},
+  {"id":"mechanics","parents":["physics"],"terms":["mechanics","constant acceleration","kinematics","newtonian motion"],"role":"specialist","sources":["constant_acceleration"]},
+  {"id":"biology","parents":["natural_sciences"],"terms":["biology","genetics","cell biology"],"role":"specialist","sources":[]},
+  {"id":"biochemistry","parents":["biology","chemistry"],"terms":["biochemistry","enzyme kinetics"],"role":"specialist","sources":[]},
+  {"id":"psychology","parents":["behavioral_sciences"],"terms":["psychology","psychological","psychologist"],"role":"specialist","sources":["psychology_learning"]},
+  {"id":"behavioral_psychology","parents":["psychology"],"terms":["behavioral psychology","classical conditioning","operant conditioning","reinforcement","pavlovian"],"role":"specialist","sources":["classical_conditioning","operant_conditioning"]},
+  {"id":"cognitive_psychology","parents":["psychology"],"terms":["cognitive psychology","working memory","cognitive bias"],"role":"specialist","sources":[]},
+  {"id":"developmental_psychology","parents":["psychology"],"terms":["developmental psychology","child development"],"role":"specialist","sources":[]},
+  {"id":"social_psychology","parents":["psychology"],"terms":["social psychology","social conformity","groupthink"],"role":"specialist","sources":[]},
+  {"id":"neuroscience","parents":["biology","psychology"],"terms":["neuroscience","neural plasticity","synaptic transmission"],"role":"specialist","sources":[]},
+  {"id":"computer_science","parents":["formal_sciences"],"terms":["computer science","algorithm","data structure","programming"],"role":"specialist","sources":[]},
+  {"id":"engineering","parents":["applied_sciences"],"terms":["engineering","engineering design"],"role":"specialist","sources":[]},
+  {"id":"mechanical_engineering","parents":["engineering","physics"],"terms":["mechanical engineering","machine design"],"role":"specialist","sources":[]}
+]

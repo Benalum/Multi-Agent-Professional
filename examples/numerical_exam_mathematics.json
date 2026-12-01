@@ -1,0 +1,73 @@
+[
+  {
+    "id": "volume",
+    "question": "Find rectangular box volume given length width and height",
+    "values": {
+      "length_cm": 4,
+      "width_cm": 3,
+      "height_cm": 2
+    },
+    "expected": {
+      "concept": "rectangular_volume",
+      "value": 24,
+      "unit": "mL"
+    }
+  },
+  {
+    "id": "linear",
+    "question": "Find the unknown x in a linear equation of the supplied form",
+    "values": {
+      "a": 2,
+      "b": 3,
+      "c": 11
+    },
+    "expected": {
+      "concept": "linear_equation",
+      "value": 4,
+      "unit": "dimensionless"
+    }
+  },
+  {
+    "id": "mean",
+    "question": "Find the arithmetic mean of three sample observations",
+    "values": {
+      "a": 2,
+      "b": 4,
+      "c": 9
+    },
+    "expected": {
+      "concept": "arithmetic_mean",
+      "value": 5,
+      "unit": "dimensionless"
+    }
+  },
+  {
+    "id": "decay",
+    "question": "Determine remaining fraction for first order decay at the stated rate and time",
+    "values": {
+      "rate_per_s": 0.1,
+      "time_s": 0
+    },
+    "expected": {
+      "concept": "first_order",
+      "value": 1,
+      "unit": "fraction"
+    }
+  },
+  {
+    "id": "unknown",
+    "question": "What is the capital of France",
+    "values": {},
+    "expected": null
+  },
+  {
+    "id": "undefined",
+    "question": "Solve a linear equation for x with a zero coefficient",
+    "values": {
+      "a": 0,
+      "b": 3,
+      "c": 8
+    },
+    "expected": null
+  }
+]
