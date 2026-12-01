@@ -1,0 +1,107 @@
+{
+  "records": [
+    {
+      "concept": "learning",
+      "statement": "Learning is a change in knowledge or behavior resulting from experience.",
+      "source": "https://openstax.org/books/psychology-2e/pages/6-1-what-is-learning",
+      "phrases": [
+        "define learning from experience",
+        "what is learning in psychology",
+        "learning change behavior experience"
+      ]
+    },
+    {
+      "concept": "classical_conditioning",
+      "statement": "Classical conditioning is learning an association between stimuli, so a previously neutral stimulus can elicit a learned response.",
+      "source": "https://openstax.org/books/psychology-2e/pages/6-2-classical-conditioning",
+      "phrases": [
+        "define classical conditioning association stimuli",
+        "explain pavlovian conditioned response",
+        "classical conditioning neutral stimulus"
+      ]
+    },
+    {
+      "concept": "operant_conditioning",
+      "statement": "Operant conditioning is learning through consequences of behavior, including reinforcement and punishment.",
+      "source": "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning",
+      "phrases": [
+        "define operant conditioning behavior consequences",
+        "explain operant conditioning reinforcement punishment",
+        "operant learning behavior consequence"
+      ]
+    },
+    {
+      "concept": "observational_learning",
+      "statement": "Observational learning occurs when an individual acquires knowledge or behavior by observing others.",
+      "source": "https://openstax.org/books/psychology-2e/pages/6-1-what-is-learning",
+      "phrases": [
+        "define observational learning watching others",
+        "learning by observing behavior of others",
+        "observational learning imitation"
+      ]
+    },
+    {
+      "concept": "neuron",
+      "statement": "A neuron is a specialized cell that receives, processes and transmits signals.",
+      "source": "https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells",
+      "phrases": [
+        "define neuron specialized signaling cell",
+        "neuron receives and transmits information",
+        "nerve cell electrical and chemical signaling"
+      ]
+    },
+    {
+      "concept": "glial_cell",
+      "statement": "Glial cells provide functions that support neurons, including maintenance of their environment and, in some cases, myelination.",
+      "source": "https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells",
+      "phrases": [
+        "define glial cell support neurons",
+        "glial cells maintain neuronal environment",
+        "glia myelination support nerve cells"
+      ]
+    },
+    {
+      "concept": "synaptic_transmission",
+      "statement": "At a chemical synapse, a transmitting cell releases neurotransmitters that cross the synaptic cleft and interact with receptors on a receiving cell.",
+      "source": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate",
+      "phrases": [
+        "explain neuroscience synaptic transmission neurotransmitters",
+        "chemical synapse neurotransmitter release receptors",
+        "signals cross synaptic cleft chemical transmission"
+      ]
+    },
+    {
+      "concept": "action_potential",
+      "statement": "An action potential is a rapid change in membrane voltage that can propagate along an excitable cell, produced by changes in ion conductance.",
+      "source": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate",
+      "phrases": [
+        "define action potential membrane voltage",
+        "rapid electrical impulse along axon ion channels",
+        "action potential propagation depolarization repolarization"
+      ]
+    }
+  ],
+  "professions": {
+    "psychology": [
+      "learning",
+      "classical_conditioning",
+      "operant_conditioning",
+      "observational_learning"
+    ],
+    "behavioral_psychology": [
+      "classical_conditioning",
+      "operant_conditioning",
+      "observational_learning"
+    ],
+    "biology": [
+      "neuron",
+      "glial_cell",
+      "action_potential"
+    ],
+    "neuroscience": [
+      "neuron",
+      "synaptic_transmission",
+      "action_potential"
+    ]
+  }
+}
