@@ -59,6 +59,25 @@ class LocalAppTests(unittest.TestCase):
         (folder/'lessons.json').write_text('[]')
         with self.assertRaisesRegex(ValueError,'curriculum mismatch'): self.app.numerical('chemistry')
 
+    def test_expand_curriculum_without_code_changes(self):
+        self.app.ask('How does classical conditioning associate stimuli?')
+        before=self.app.ask('Explain neuroscience and synaptic transmission')
+        self.assertEqual(before['status'],'research_required')
+        app=LocalMAP(self.root,ROOT,ROOT/'expanded_definitions.json')
+        result=app.ask('Explain neuroscience and synaptic transmission')
+        self.assertEqual(result['status'],'candidate_answer')
+        self.assertEqual(result['answer']['concept'],'synaptic_transmission')
+        candidates=result['recruitment']['candidates']
+        self.assertEqual(candidates['psychology']['origin'],'restored')
+        self.assertEqual(candidates['biology']['origin'],'trained')
+        self.assertEqual(candidates['neuroscience']['origin'],'trained')
+        self.assertEqual(app.ask('Explain neuroscience and synaptic transmission')['recruitment']['candidates']['neuroscience']['origin'],'restored')
+        r=app.cycle()
+        self.assertEqual(set(r['evaluations']),{'psychology','behavioral_psychology','biology','neuroscience'})
+        self.assertEqual(r['evaluations']['neuroscience']['benchmark']['total'],4)
+        self.assertNotIn('revision',r['evaluations']['neuroscience'])
+        self.assertFalse(r['promotion_authorized'])
+
     def test_cli(self):
         for args in (['ask','How does classical conditioning associate stimuli?'],['status'],['cycle'],['demo']):
             with patch('sys.argv',['app','--root',str(self.root),'--examples',str(ROOT),*args]),contextlib.redirect_stdout(io.StringIO()) as out:
