@@ -32,3 +32,13 @@ Actual isolated sandbox execution: 10/10 lesson-engine tests passed in 0.016s; t
 python -m unittest discover -s tests -p test_lesson_engine.py -v
 python -m map_core.lesson_engine --lessons examples/chemistry_lessons.json --question 'Determine material density from mass and volume' --values '{"mass_g":81,"volume_ml":30}'
 ```
+
+## Persistent education checkpoints
+User logs at f721773 confirm 10/10 lesson tests (0.006s) and density 2.7 g/mL and moles 2.0 mol on MacBook. Together with prior logs, 31 knowledge-first tests passed on user hardware. Added lesson_checkpoint.py with non-overwriting publication of complete JSON checkpoints, SHA-256 curriculum and payload fingerprints, vocabulary/weight shape validation and restoration without SGD. Save separate versions to retain rollback options. Checkpoints are not authenticated; a malicious author can recompute hashes. Keep the matching curriculum with each checkpoint. Retraining after curriculum changes is still full scratch training, not incremental learning. No production approval.
+Actual local combined isolated execution: 39/39 tests passed in 0.232s (21 prior knowledge, 10 lesson, 8 checkpoint); source hashes of existing modules, tests and catalog matched prior verified GitHub blobs. New source hashes c6a4929a4b6872591b60c2c2ebfd14d84992f062 and 1ee5441b814026f761c475851a7cdefcef808908 verified after upload. CLI saved 78 parameters in 2069 bytes for the three-lesson catalog; restoration returned 2.7 g/mL. Full repository tests and CI not executed. The checksum detects accidental modification, not an attacker with write access; storage requires local filesystem hard-link support.
+
+```sh
+mkdir -p local_models
+python -m map_core.lesson_checkpoint train --lessons examples/chemistry_lessons.json --checkpoint local_models/chemistry-v1.json
+python -m map_core.lesson_checkpoint ask --lessons examples/chemistry_lessons.json --checkpoint local_models/chemistry-v1.json --question 'Determine material density from mass and volume' --values '{"mass_g":81,"volume_ml":30}'
+```
