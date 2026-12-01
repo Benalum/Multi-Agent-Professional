@@ -8,7 +8,8 @@ import tempfile
 from .profession_network import train, read_json
 from .shared_knowledge import KnowledgeStore, import_network
 from .recruitment import recruit
-from .source_manifest import load_manifest
+from .source_manifest import load_manifest, validate
+from .lesson_checkpoint import digest
 
 
 def run(output, live=False, *, runner=subprocess.run):
@@ -44,8 +45,21 @@ def run(output, live=False, *, runner=subprocess.run):
     if live:
         report['chemistry_acquisition']=command('chemistry',['-m','map_core.knowledge_cycle','--execute','--output',str(directory)],600)
         sources=load_manifest('examples/expansion_sources.json')
-        report['additional_acquisitions']={name:command(name,['-m','map_core.source_manifest','--manifest','examples/expansion_sources.json','--source',name,'--execute'],60) for name in sources}
-        if report['chemistry_acquisition'].get('exit_code')!=0 or any(r.get('exit_code')!=0 for r in report['additional_acquisitions'].values()):
+        report['additional_acquisitions']={}
+        for name,spec in sources.items():
+            entry=command(name,['-m','map_core.source_manifest','--manifest','examples/expansion_sources.json','--source',name,'--execute'],60)
+            if entry.get('exit_code')==0:
+                try:
+                    evidence=read_json(entry['log'])
+                    if not isinstance(evidence,dict) or evidence.get('source_id')!=name or evidence.get('spec_sha256')!=digest(spec) or evidence.get('url')!=validate(spec) or evidence.get('training_authorized') is not False or evidence.get('promotion_authorized') is not False:
+                        raise ValueError('unexpected acquisition report')
+                    entry['evidence_status']=evidence['status']
+                    entry['equations']=len(evidence['equation_candidates'])
+                    entry['matching_paragraphs']=evidence['matching_paragraphs']
+                except (OSError,ValueError,KeyError,TypeError):
+                    entry['evidence_status']='invalid_report'
+            report['additional_acquisitions'][name]=entry
+        if report['chemistry_acquisition'].get('exit_code')!=0 or any(r.get('exit_code')!=0 or r.get('evidence_status')!='review_required' for r in report['additional_acquisitions'].values()):
             return finish('acquisition_attention_required')
     return finish('development_checks_passed')
 
