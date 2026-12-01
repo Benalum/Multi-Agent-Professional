@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 from .lesson_engine import words
 from .candidate_cache import get_candidate
+from .profession_gaps import GapStore
 from .profession_network import identifier, read_json, configure
 from .profession_discovery import load_taxonomy, discover
 from .shared_knowledge import KnowledgeStore, validate
@@ -68,6 +69,7 @@ def recruit(question, taxonomy, available, catalog, output):
         report['candidates'][name]={'status':'research_candidate','parameters':len(student.ids)*(len(student.index)+1),
                                     'checkpoint':str(checkpoint),'origin':origin,'answer':candidate_answer(student,records,question),
                                     'evaluation_required':True,'deployment_authorized':False}
+    report['gap_observations']=GapStore(root/'profession_gaps.sqlite').record(proposal,report['unresolved'])
     (directory/'summary.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     return report
 
