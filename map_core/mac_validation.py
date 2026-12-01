@@ -10,6 +10,7 @@ from .shared_knowledge import KnowledgeStore, import_network
 from .recruitment import recruit
 from .profession_gaps import GapStore
 from .education_jobs import plan as plan_education
+from .definition_exam import evaluate as evaluate_definition
 from .source_manifest import load_manifest, validate
 from .lesson_checkpoint import digest
 
@@ -49,6 +50,9 @@ def run(output, live=False, *, runner=subprocess.run):
     report['education_plan']=plan_education(GapStore(directory/'profession_gaps.sqlite'), 'examples/profession_taxonomy.json', 'examples/expansion_sources.json', list(network.students)+list(report['recruitment']['candidates']))
     jobs={j['profession']:j for j in report['education_plan']['jobs']}
     local_ok=(local_ok and jobs.get('neuroscience',{}).get('action')=='discover_academic_sources' and jobs.get('psychology',{}).get('action')=='evaluate_research_candidate')
+    report['definition_benchmarks']={name:evaluate_definition('examples/psychology_definitions.json',name,directory/'candidates','examples/definition_development_exam.json') for name in report['recruitment']['candidates']}
+    # Report competency failures honestly; this is a software smoke test, not a deployment gate.
+    report['competency_verified']=False
     if not local_ok:
         return finish('development_check_failed')
     if live:
