@@ -12,6 +12,7 @@ from .evaluation import ExamItem
 from .config import load_limits
 from .ollama import OllamaProvider
 from .statistics import paired
+from .optimization import frontier
 
 def network_strategy(cls):
     def answer(provider,question,settings):
@@ -44,7 +45,7 @@ def summarize(reports):
     # Bonferroni correction for the four planned comparisons.
     for result in comparisons.values():
         result['adjusted_p']=min(1.0,4*result['mcnemar_exact_p'])
-    return {'reports':reports,'comparisons':comparisons,'promotion_authorized':False}
+    return {'reports':reports,'comparisons':comparisons,'optimization':frontier(reports),'promotion_authorized':False}
 
 def main():
     p=argparse.ArgumentParser(description='Local exploratory benchmark; no promotion authority')
