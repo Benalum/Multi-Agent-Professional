@@ -13,7 +13,8 @@ from .education_jobs import plan
 from .lesson_checkpoint import canonical, digest, save, restore
 from .profession_discovery import load_taxonomy
 from .profession_gaps import GapStore
-from .profession_network import configure, Professionals, identifier
+from .profession_network import configure, Professionals
+from .numerical_audit import audit
 from .recruitment import load_definitions, recruit
 
 
@@ -113,6 +114,14 @@ class LocalMAP:
         # Reevaluate existing candidates; never train on examination questions.
         state=self.status()
         evaluations={}
+        numerical_evaluations={}
+        for name in self.curricula:
+            exam_path=self.examples/('numerical_exam_'+name+'.json')
+            if not exam_path.is_file():
+                numerical_evaluations[name]={'status':'exam_required'}
+                continue
+            student,model=self.numerical(name)
+            numerical_evaluations[name]={**audit(student,exam_path),'model':model}
         exam=self.examples/'definition_development_exam.json'
         revised=self.examples/'psychology_definitions_v2.json'
         challenge=self.examples/'definition_revision_challenge.json'
@@ -126,7 +135,7 @@ class LocalMAP:
             if feedback['objectives'] and revised.is_file() and challenge.is_file():
                 entry['revision']=experiment(self.catalog,revised,name,self.root/'candidates',exam,challenge)
             evaluations[name]=entry
-        report={**state,'evaluations':evaluations,'status':'research_cycle_complete',
+        report={**state,'evaluations':evaluations,'numerical_evaluations':numerical_evaluations,'status':'research_cycle_complete',
                 'training_authorized':False}
         folder=Path(tempfile.mkdtemp(prefix='cycle-',dir=self.root))
         path=folder/'summary.json'
