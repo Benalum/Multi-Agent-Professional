@@ -5,6 +5,9 @@ def frontier(reports):
     eligible={}
     excluded={}
     for name,r in reports.items():
+        if r.get('provider_failures',0) or r.get('errors',0):
+            excluded[name]='execution failures'
+            continue
         calls=r['provider_calls']
         if not all(r['measured_'+k+'_calls']==calls and type(r['reported_'+k+'_tokens']) is int and r['reported_'+k+'_tokens']>=0 for k in ('input','output')):
             excluded[name]='incomplete token accounting'
