@@ -9,6 +9,7 @@ from .profession_network import train, read_json
 from .shared_knowledge import KnowledgeStore, import_network
 from .recruitment import recruit
 from .profession_gaps import GapStore
+from .education_jobs import plan as plan_education
 from .source_manifest import load_manifest, validate
 from .lesson_checkpoint import digest
 
@@ -45,6 +46,9 @@ def run(output, live=False, *, runner=subprocess.run):
     report['gap_priorities']=GapStore(directory/'profession_gaps.sqlite').priorities()
     followup=report['followup_recruitment']['candidates'].get('psychology',{})
     local_ok=(local_ok and followup.get('origin')=='restored' and followup.get('checkpoint')==report['recruitment']['candidates'].get('psychology',{}).get('checkpoint') and followup.get('answer',{}).get('status')=='abstain' and 'neuroscience' in report['followup_recruitment']['unresolved'] and any(g['profession']=='neuroscience' and g['reason']=='education_required' for g in report['gap_priorities']['historical_gaps']))
+    report['education_plan']=plan_education(GapStore(directory/'profession_gaps.sqlite'), 'examples/profession_taxonomy.json', 'examples/expansion_sources.json', list(network.students)+list(report['recruitment']['candidates']))
+    jobs={j['profession']:j for j in report['education_plan']['jobs']}
+    local_ok=(local_ok and jobs.get('neuroscience',{}).get('action')=='discover_academic_sources' and jobs.get('psychology',{}).get('action')=='evaluate_research_candidate')
     if not local_ok:
         return finish('development_check_failed')
     if live:
