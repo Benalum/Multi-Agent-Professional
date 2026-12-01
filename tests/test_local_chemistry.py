@@ -60,3 +60,12 @@ class OllamaTests(unittest.TestCase):
         self.provider.answer(self.expert,'mole',(),8)
         payload=json.loads(self.provider.opener.open.call_args.args[0].data)
         self.assertNotIn('Critically assess',payload['messages'][0]['content'])
+    def test_synthesis_respects_answer_format(self):
+        from map_core import Expert
+        self.respond()
+        expert=Expert('generalist synthesizer',frozenset({'synthesis'}))
+        self.provider.answer(expert,'Answer only yes or no.',('peer note',),8)
+        payload=json.loads(self.provider.opener.open.call_args.args[0].data)
+        instruction=payload['messages'][0]['content']
+        self.assertIn('Follow its requested answer format exactly',instruction)
+        self.assertNotIn('Critically assess',instruction)
