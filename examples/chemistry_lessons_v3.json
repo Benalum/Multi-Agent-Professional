@@ -1,0 +1,248 @@
+[
+  {
+    "id": "density",
+    "unit": "g/mL",
+    "source": "OpenStax Chemistry 2e: https://openstax.org/books/chemistry-2e/pages/1-4-measurements",
+    "assumptions": "Uniform sample; mass in grams and positive volume in milliliters",
+    "phrases": [
+      "density mass volume",
+      "calculate density of material",
+      "find density from sample mass and volume"
+    ],
+    "fields": {
+      "mass_g": [
+        0,
+        1000000
+      ],
+      "volume_ml": [
+        0.000001,
+        1000000
+      ]
+    },
+    "expression": [
+      "div",
+      "mass_g",
+      "volume_ml"
+    ]
+  },
+  {
+    "id": "moles",
+    "unit": "mol",
+    "source": "OpenStax Chemistry 2e: https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept",
+    "assumptions": "Known substance and molar mass in grams per mole",
+    "phrases": [
+      "moles molar mass",
+      "amount in moles from mass",
+      "calculate chemical amount using molar mass"
+    ],
+    "fields": {
+      "mass_g": [
+        0,
+        1000000
+      ],
+      "molar_mass": [
+        0.000001,
+        1000000
+      ]
+    },
+    "expression": [
+      "div",
+      "mass_g",
+      "molar_mass"
+    ]
+  },
+  {
+    "id": "gibbs",
+    "unit": "kJ/mol",
+    "source": "OpenStax Chemistry 2e: https://openstax.org/books/chemistry-2e/pages/16-4-free-energy",
+    "assumptions": "Given enthalpy and entropy changes at the stated absolute temperature",
+    "phrases": [
+      "gibbs free energy from enthalpy entropy",
+      "thermodynamic free energy change",
+      "calculate gibbs energy at temperature"
+    ],
+    "fields": {
+      "enthalpy_kj_mol": [
+        -1000000,
+        1000000
+      ],
+      "entropy_j_mol_k": [
+        -1000000,
+        1000000
+      ],
+      "temperature_k": [
+        0.000001,
+        1000000
+      ]
+    },
+    "expression": [
+      "sub",
+      "enthalpy_kj_mol",
+      [
+        "div",
+        [
+          "mul",
+          "temperature_k",
+          "entropy_j_mol_k"
+        ],
+        1000
+      ]
+    ]
+  },
+  {
+    "id": "ideal_gas",
+    "unit": "bar",
+    "source": "OpenStax Chemistry 2e: https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "assumptions": "Ideal gas at positive absolute temperature and volume",
+    "phrases": [
+      "ideal gas pressure moles volume temperature",
+      "calculate gas pressure in container",
+      "ideal gas law determine pressure"
+    ],
+    "fields": {
+      "moles": [
+        0,
+        1000000
+      ],
+      "temperature_k": [
+        0.000001,
+        1000000
+      ],
+      "volume_l": [
+        0.000001,
+        1000000
+      ]
+    },
+    "expression": [
+      "div",
+      [
+        "mul",
+        [
+          "mul",
+          "moles",
+          0.083144626
+        ],
+        "temperature_k"
+      ],
+      "volume_l"
+    ]
+  },
+  {
+    "id": "first_order",
+    "unit": "fraction",
+    "source": "OpenStax Chemistry 2e: https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws",
+    "assumptions": "Constant first order rate with no replenishment",
+    "phrases": [
+      "first order decay remaining fraction",
+      "exponential decay rate constant time",
+      "first order kinetics remaining reactant"
+    ],
+    "fields": {
+      "rate_per_s": [
+        0,
+        1000000
+      ],
+      "time_s": [
+        0,
+        1000000
+      ]
+    },
+    "expression": [
+      "exp",
+      [
+        "mul",
+        -1,
+        [
+          "mul",
+          "rate_per_s",
+          "time_s"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "molarity",
+    "unit": "mol/L",
+    "source": "OpenStax Chemistry 2e: https://openstax.org/books/chemistry-2e/pages/3-3-molarity",
+    "assumptions": "Amount of dissolved solute in moles divided by total solution volume in liters",
+    "phrases": [
+      "calculate molarity of solution from dissolved solute and liters",
+      "solution molar concentration amount solute per liter",
+      "determine molarity from solute moles solution volume",
+      "molar concentration of dissolved substance"
+    ],
+    "fields": {
+      "solute_mol": [
+        0,
+        1000000
+      ],
+      "solution_l": [
+        0.000001,
+        1000000
+      ]
+    },
+    "expression": [
+      "div",
+      "solute_mol",
+      "solution_l"
+    ]
+  },
+  {
+    "id": "calorimetry",
+    "unit": "J",
+    "source": "OpenStax Chemistry 2e: https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry",
+    "assumptions": "Constant specific heat over temperature interval; no phase change; heat of sample not surroundings",
+    "phrases": [
+      "calculate heat absorbed specific heat mass temperature change",
+      "calorimetry thermal energy heat capacity sample",
+      "heat released by cooling material specific heat",
+      "sensible heat transfer from mass specific heat"
+    ],
+    "fields": {
+      "mass_g": [
+        0,
+        1000000
+      ],
+      "specific_heat_j_g_k": [
+        0.000001,
+        10000
+      ],
+      "delta_temperature_k": [
+        -10000,
+        10000
+      ]
+    },
+    "expression": [
+      "mul",
+      [
+        "mul",
+        "mass_g",
+        "specific_heat_j_g_k"
+      ],
+      "delta_temperature_k"
+    ]
+  },
+  {
+    "id": "half_life",
+    "unit": "s",
+    "source": "OpenStax Chemistry 2e: https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws",
+    "assumptions": "First order decay with constant positive rate coefficient in inverse seconds",
+    "phrases": [
+      "calculate half life from first order rate constant",
+      "half life duration to halve reactant concentration",
+      "time for half of reactant to disappear first order",
+      "determine half life of exponential decay"
+    ],
+    "fields": {
+      "rate_per_s": [
+        1e-12,
+        1000000
+      ]
+    },
+    "expression": [
+      "div",
+      0.6931471805599453,
+      "rate_per_s"
+    ]
+  }
+]
