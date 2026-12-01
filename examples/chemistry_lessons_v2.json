@@ -1,0 +1,163 @@
+[
+  {
+    "id": "density",
+    "unit": "g/mL",
+    "source": "Hand-authored elementary chemistry definition; independent source review pending",
+    "assumptions": "Uniform sample; mass in grams and positive volume in milliliters",
+    "phrases": [
+      "density mass volume",
+      "calculate density of material",
+      "find density from sample mass and volume"
+    ],
+    "fields": {
+      "mass_g": [
+        0,
+        1000000
+      ],
+      "volume_ml": [
+        1e-06,
+        1000000
+      ]
+    },
+    "expression": [
+      "div",
+      "mass_g",
+      "volume_ml"
+    ]
+  },
+  {
+    "id": "moles",
+    "unit": "mol",
+    "source": "Hand-authored elementary chemistry definition; independent source review pending",
+    "assumptions": "Known substance and molar mass in grams per mole",
+    "phrases": [
+      "moles molar mass",
+      "amount in moles from mass",
+      "calculate chemical amount using molar mass"
+    ],
+    "fields": {
+      "mass_g": [
+        0,
+        1000000
+      ],
+      "molar_mass": [
+        1e-06,
+        1000000
+      ]
+    },
+    "expression": [
+      "div",
+      "mass_g",
+      "molar_mass"
+    ]
+  },
+  {
+    "id": "gibbs",
+    "unit": "kJ/mol",
+    "source": "Hand-authored thermodynamic relationship; independent source review pending",
+    "assumptions": "Given enthalpy and entropy changes at the stated absolute temperature",
+    "phrases": [
+      "gibbs free energy from enthalpy entropy",
+      "thermodynamic free energy change",
+      "calculate gibbs energy at temperature"
+    ],
+    "fields": {
+      "enthalpy_kj_mol": [
+        -1000000,
+        1000000
+      ],
+      "entropy_j_mol_k": [
+        -1000000,
+        1000000
+      ],
+      "temperature_k": [
+        1e-06,
+        1000000
+      ]
+    },
+    "expression": [
+      "sub",
+      "enthalpy_kj_mol",
+      [
+        "div",
+        [
+          "mul",
+          "temperature_k",
+          "entropy_j_mol_k"
+        ],
+        1000
+      ]
+    ]
+  },
+  {
+    "id": "ideal_gas",
+    "unit": "bar",
+    "source": "Hand-authored ideal gas relationship; independent source review pending",
+    "assumptions": "Ideal gas at positive absolute temperature and volume",
+    "phrases": [
+      "ideal gas pressure moles volume temperature",
+      "calculate gas pressure in container",
+      "ideal gas law determine pressure"
+    ],
+    "fields": {
+      "moles": [
+        0,
+        1000000
+      ],
+      "temperature_k": [
+        1e-06,
+        1000000
+      ],
+      "volume_l": [
+        1e-06,
+        1000000
+      ]
+    },
+    "expression": [
+      "div",
+      [
+        "mul",
+        [
+          "mul",
+          "moles",
+          0.083144626
+        ],
+        "temperature_k"
+      ],
+      "volume_l"
+    ]
+  },
+  {
+    "id": "first_order",
+    "unit": "fraction",
+    "source": "Hand-authored first-order kinetics relationship; independent source review pending",
+    "assumptions": "Constant first order rate with no replenishment",
+    "phrases": [
+      "first order decay remaining fraction",
+      "exponential decay rate constant time",
+      "first order kinetics remaining reactant"
+    ],
+    "fields": {
+      "rate_per_s": [
+        0,
+        1000000
+      ],
+      "time_s": [
+        0,
+        1000000
+      ]
+    },
+    "expression": [
+      "exp",
+      [
+        "mul",
+        -1,
+        [
+          "mul",
+          "rate_per_s",
+          "time_s"
+        ]
+      ]
+    ]
+  }
+]
