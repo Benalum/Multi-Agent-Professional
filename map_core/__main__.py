@@ -2,6 +2,7 @@ import argparse
 import json
 from dataclasses import asdict
 from . import Network, Expert
+from .config import load_limits
 from .chemistry import chemistry_registry
 from .ollama import OllamaProvider
 from .storage import RegistryStore
@@ -15,12 +16,16 @@ def main():
     parser.add_argument('--port', type=int, default=11434)
     parser.add_argument('--mode', choices=['sequential','collaborative','hybrid'], default='collaborative')
     parser.add_argument('--database')
-    parser.add_argument('--max-calls', type=int, default=7)
-    parser.add_argument('--max-tokens', type=int, default=256)
+    parser.add_argument('--config')
+    parser.add_argument('--max-calls', type=int)
+    parser.add_argument('--max-tokens', type=int)
     parser.add_argument('question')
     args = parser.parse_args()
-    if args.max_calls < 1 or args.max_tokens < 1:
-        parser.error('budgets must be positive')
+    try:
+        limits = load_limits(args.config, {k:v for k,v in {'max_calls':args.max_calls,'max_tokens':args.max_tokens}.items() if v is not None})
+    except (ValueError,OSError) as exc:
+        parser.error(str(exc))
+    args.max_calls, args.max_tokens = limits['max_calls'], limits['max_tokens']
     registry = chemistry_registry()
     registry.register(Expert('mathematics',frozenset({'optimization','equation','calculus','statistics','probability','algebra'})))
     if args.database:
@@ -30,7 +35,7 @@ def main():
             registry = loaded
         else:
             store.save(registry)
-    provider = OllamaProvider(args.model,args.port)
+    provider = OllamaProvider(args.model,args.port,limits['timeout_seconds'],limits['max_context_chars'],limits['response_bytes'])
     if args.mode == 'sequential':
         result = Network(registry,provider,args.max_calls,args.max_tokens).ask(args.question)
     else:
