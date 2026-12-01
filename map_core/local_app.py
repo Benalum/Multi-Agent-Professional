@@ -19,12 +19,12 @@ from .recruitment import load_definitions, recruit
 
 
 class LocalMAP:
-    def __init__(self, root, examples='examples'):
+    def __init__(self, root, examples='examples', catalog=None):
         self.root=Path(root)
         self.root.mkdir(mode=0o700,parents=True,exist_ok=True)
         self.examples=Path(examples)
         self.taxonomy=self.examples/'profession_taxonomy.json'
-        self.catalog=self.examples/'psychology_definitions.json'
+        self.catalog=Path(catalog) if catalog is not None else self.examples/'psychology_definitions.json'
         self.manifest=self.examples/'expansion_sources.json'
         self.nodes=load_taxonomy(self.taxonomy)
         self.registry,_,self.curricula,self.links=configure(self.examples/'professions_extended.json')
@@ -122,17 +122,20 @@ class LocalMAP:
                 continue
             student,model=self.numerical(name)
             numerical_evaluations[name]={**audit(student,exam_path),'model':model}
-        exam=self.examples/'definition_development_exam.json'
+        default_exam=self.examples/'definition_development_exam.json'
         revised=self.examples/'psychology_definitions_v2.json'
         challenge=self.examples/'definition_revision_challenge.json'
         for name in state['definition_candidates']:
+            exam=self.examples/('definition_exam_'+name+'.json')
+            if not exam.is_file() and name in ('psychology','behavioral_psychology'):
+                exam=default_exam
             if not exam.is_file():
                 evaluations[name]={'status':'exam_required'}
                 continue
             benchmark=evaluate(self.catalog,name,self.root/'candidates',exam)
             feedback=objectives(benchmark,self.catalog)
             entry={'benchmark':benchmark,'feedback':feedback,'status':'education_required' if feedback['objectives'] else 'further_review_required'}
-            if feedback['objectives'] and revised.is_file() and challenge.is_file():
+            if feedback['objectives'] and self.catalog.resolve()==(self.examples/'psychology_definitions.json').resolve() and revised.is_file() and challenge.is_file():
                 entry['revision']=experiment(self.catalog,revised,name,self.root/'candidates',exam,challenge)
             evaluations[name]=entry
         report={**state,'evaluations':evaluations,'numerical_evaluations':numerical_evaluations,'status':'research_cycle_complete',
@@ -147,6 +150,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',default='local_runs/app')
     p.add_argument('--examples',default='examples',help='trusted local curriculum package')
+    p.add_argument('--catalog',help='trusted local definition curriculum package; replaces default catalog')
     sub=p.add_subparsers(dest='command',required=True)
     ask=sub.add_parser('ask')
     ask.add_argument('question')
@@ -155,7 +159,7 @@ def main():
     sub.add_parser('cycle')
     sub.add_parser('demo')
     a=p.parse_args()
-    app=LocalMAP(a.root,a.examples)
+    app=LocalMAP(a.root,a.examples,a.catalog)
     if a.command=='ask':
         report=app.ask(a.question,json.loads(a.values) if a.values is not None else None)
     elif a.command=='status':
