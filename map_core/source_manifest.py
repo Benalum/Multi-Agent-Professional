@@ -70,7 +70,7 @@ def inspect(spec, raw):
             'training_authorized':False,'promotion_authorized':False}
 
 
-def acquire(spec, *, opener=None):
+def acquire(spec, *, opener=None, archive=None):
     url = validate(spec)
     if opener is None:
         opener = build_opener(ProxyHandler({}),NoRedirect())
@@ -79,7 +79,7 @@ def acquire(spec, *, opener=None):
         if response.geturl()!=url or response.headers.get_content_type()!='text/html' or response.headers.get('Content-Encoding','identity').lower()!='identity':
             raise ValueError('unexpected source response')
         raw = response.read(MAX_BYTES+1)
-    return inspect(spec,raw)
+    return inspect(spec,raw) if archive is None else archive.capture(spec,raw)
 
 
 def main():
@@ -87,13 +87,20 @@ def main():
     p.add_argument('--manifest',default='examples/profession_sources.json')
     p.add_argument('--source')
     p.add_argument('--execute',action='store_true')
+    p.add_argument('--archive',help='opt-in local SQLite research archive')
     a = p.parse_args()
     sources = load_manifest(a.manifest)
     if a.source is not None and a.source not in sources:
         p.error('unknown source')
     if a.execute and a.source is None:
         p.error('execution requires one explicit source')
-    result = acquire(sources[a.source]) if a.execute else {
+    if a.archive and not a.execute:
+        p.error('archiving requires explicit execution')
+    archive = None
+    if a.archive:
+        from .source_archive import SourceArchive
+        archive = SourceArchive(a.archive)
+    result = acquire(sources[a.source],archive=archive) if a.execute else {
         'status':'dry_run','sources':[{'id':s['id'],'url':validate(s),'professions':s['professions']} for s in sources.values() if a.source is None or s['id']==a.source],
         'training_authorized':False,'promotion_authorized':False}
     print(json.dumps(result,indent=2))
