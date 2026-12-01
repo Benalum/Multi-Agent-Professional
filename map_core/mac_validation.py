@@ -8,6 +8,7 @@ import tempfile
 from .profession_network import train, read_json
 from .shared_knowledge import KnowledgeStore, import_network
 from .recruitment import recruit
+from .profession_gaps import GapStore
 from .source_manifest import load_manifest, validate
 from .lesson_checkpoint import digest
 
@@ -40,6 +41,10 @@ def run(output, live=False, *, runner=subprocess.run):
     report['physics']=network.ask('Find final velocity after constant acceleration given initial velocity and time',{'initial_velocity_m_s':2,'acceleration_m_s2':3,'time_s':4})
     report['recruitment']=recruit('How does classical conditioning associate stimuli?', 'examples/profession_taxonomy.json',list(network.students),'examples/psychology_definitions.json',directory)
     local_ok=(report['collaboration']['status']=='candidate_answer' and report['collaboration']['answer']['value']==2.7 and report['physics']['status']=='candidate_answer' and report['physics']['answer']['value']==14 and all(report['recruitment']['candidates'].get(name,{}).get('answer',{}).get('concept')=='classical_conditioning' for name in ('psychology','behavioral_psychology')))
+    report['followup_recruitment']=recruit('Explain neuroscience and synaptic transmission', 'examples/profession_taxonomy.json',list(network.students),'examples/psychology_definitions.json',directory)
+    report['gap_priorities']=GapStore(directory/'profession_gaps.sqlite').priorities()
+    followup=report['followup_recruitment']['candidates'].get('psychology',{})
+    local_ok=(local_ok and followup.get('origin')=='restored' and followup.get('checkpoint')==report['recruitment']['candidates'].get('psychology',{}).get('checkpoint') and followup.get('answer',{}).get('status')=='abstain' and 'neuroscience' in report['followup_recruitment']['unresolved'] and any(g['profession']=='neuroscience' and g['reason']=='education_required' for g in report['gap_priorities']['historical_gaps']))
     if not local_ok:
         return finish('development_check_failed')
     if live:
