@@ -35,3 +35,5 @@ class TextTests(unittest.TestCase):
         class Incorrect:
             def predict(self,q): return 'dilution',.99
         self.assertEqual(ask(Incorrect(),'Calculate ideal gas pressure given amount 1 mol, temperature 300 K, volume 10 L')['status'],'abstain')
+    def test_molality_not_molarity(self):
+        with self.assertRaises(ValueError): parse('Find diluted concentration given initial molarity 2 m, initial volume 25 mL, final volume 100 mL')
