@@ -1,4 +1,4 @@
 # Core prototype
 Run from repository root: python -m unittest discover -s tests -v
-Local development run: 7 deterministic mock tests passed. GitHub CI pending. No model competency measured.
-Limitations: keyword routing, manually assigned competency, sequential peer notes (not independent reasoning), in-memory registry, no synthesis or source verification, provider token limit is advisory, no timeout or input/context budget, no coverage measurement. Findings are always unverified. Issue #2 remains open until remaining acceptance criteria are met.
+GitHub CI run 46560155977 passed the original seven mock tests. Earlier documentation incorrectly claimed a separate local run; no such run was verified.
+Core limitations: keyword routing, manually assigned competency, sequential peer notes, in-memory registry, advisory provider token limit, no hard deadline or coverage measurement. Later development branch adds separate collaboration, synthesis and persistence prototypes. Issue #2 remains open until acceptance criteria are verified.
