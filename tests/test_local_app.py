@@ -3,6 +3,7 @@ import io
 import json
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 from unittest.mock import patch
 from map_core.local_app import LocalMAP, main
@@ -77,6 +78,38 @@ class LocalAppTests(unittest.TestCase):
         self.assertEqual(r['evaluations']['neuroscience']['benchmark']['total'],4)
         self.assertNotIn('revision',r['evaluations']['neuroscience'])
         self.assertFalse(r['promotion_authorized'])
+
+    def test_cycle_discovery_reuse(self):
+        from map_core.education_discovery import run, DiscoveryStore
+        from map_core.literature import Publication
+        from map_core.profession_gaps import GapStore
+        from unittest.mock import Mock
+        self.app.ask('Explain neuroscience and synaptic transmission')
+        client=Mock()
+        client.search.return_value=(Publication('https://openalex.org/W123','Synthetic fixture',None,'cc-by',None,'metadata_only','time'),)
+        calls=[]
+        def runner(args,**kw):
+            calls.append(args)
+            def option(flag): return args[args.index(flag)+1]
+            candidates=[args[i+1] for i,v in enumerate(args) if v=='--candidate']
+            report=run(GapStore(option('--database')),option('--taxonomy'),option('--manifest'),option('--profession'),output=DiscoveryStore(option('--reports')),execute=True,client=client,candidates=candidates)
+            json.dump(report,kw['stdout'])
+            return subprocess.CompletedProcess(args,0)
+        result=self.app.cycle(discover=True,runner=runner)
+        self.assertEqual(len(calls),2)
+        self.assertEqual({j['profession'] for j in result['discovery_jobs']},{'biology','neuroscience'})
+        self.assertTrue(all(j['status']=='review_required' for j in result['discovery_jobs']))
+        result=LocalMAP(self.root,ROOT).cycle(discover=True,runner=runner)
+        self.assertEqual(len(calls),2)
+        self.assertTrue(all(j['origin']=='restored' for j in result['discovery_jobs']))
+
+    def test_cycle_discovery_failure(self):
+        self.app.ask('Explain neuroscience and synaptic transmission')
+        def runner(args,**kw):
+            raise subprocess.TimeoutExpired(args,60)
+        result=self.app.cycle(discover=True,runner=runner)
+        self.assertEqual(len(result['discovery_jobs']),2)
+        self.assertTrue(all(j['status']=='discovery_attention_required' for j in result['discovery_jobs']))
 
     def test_cli(self):
         for args in (['ask','How does classical conditioning associate stimuli?'],['status'],['cycle'],['demo']):
