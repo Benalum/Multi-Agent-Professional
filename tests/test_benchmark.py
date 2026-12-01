@@ -26,3 +26,16 @@ class BenchmarkTests(unittest.TestCase):
                 return str(self.n)
         r=benchmark([ExamItem('1','question','A')],Alternating(),{'repeat':repeated},model='mock',limits={'max_calls':2})
         self.assertEqual(r['repeat']['abstained'],1)
+    def test_usage(self):
+        class Metered:
+            def answer(self,*args):
+                self.last_usage={'input_tokens':20,'output_tokens':3}
+                return 'A'
+        r=benchmark([ExamItem('1','question','A')],Metered(),{'repeat':repeated},model='mock',limits={'max_calls':3})
+        self.assertEqual(r['repeat']['reported_input_tokens'],60)
+        self.assertEqual(r['repeat']['reported_output_tokens'],9)
+        self.assertEqual(r['repeat']['measured_output_calls'],3)
+    def test_missing_usage(self):
+        r=benchmark([ExamItem('1','question','A')],Provider(),{'single':single},model='mock')
+        self.assertIsNone(r['single']['reported_input_tokens'])
+        self.assertEqual(r['single']['measured_input_calls'],0)
