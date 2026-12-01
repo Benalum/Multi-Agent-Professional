@@ -1,0 +1,2 @@
+# Bounded research cycle
+Integrates discovery, relationship graph, proposals, pair execution and statistical review. Preflights worst-case total provider calls across discovery and evaluation and rejects normalized exact question overlap before inference. No production mutation. Three fixture tests written, not executed. No semantic leakage detection, live inference, independent replication or hard time/input token budget. Full CI unavailable; direct checkout failed DNS in current execution environment.
