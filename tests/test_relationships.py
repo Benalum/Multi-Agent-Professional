@@ -20,3 +20,13 @@ class RelationshipTests(unittest.TestCase):
         self.assertIsNone(relationship_graph({'a':r,'b':r})['edges'][0]['correctness_jaccard'])
     def test_mismatch(self):
         with self.assertRaises(ValueError): relationship_graph({'a':report(['correct']),'b':report(['correct','correct'])})
+    def test_empty(self):
+        with self.assertRaises(ValueError): relationship_graph({})
+    def test_invalid_outcome(self):
+        with self.assertRaises(ValueError): relationship_graph({'a':report(['unknown'])})
+    def test_inconsistent_count(self):
+        r=report(['correct']); r['correct']=0
+        with self.assertRaises(ValueError): relationship_graph({'a':r})
+    def test_deterministic_order(self):
+        r=report(['correct'])
+        self.assertEqual(relationship_graph({'b':r,'a':r}),relationship_graph({'a':r,'b':r}))
