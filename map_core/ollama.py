@@ -3,6 +3,12 @@ import json
 import math
 from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
 
+class EmptyModelOutput(ValueError):
+    pass
+
+class OutputBudgetExhausted(EmptyModelOutput):
+    pass
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -55,7 +61,9 @@ class OllamaProvider:
             raise ValueError('incomplete response or unverified output budget')
         content = result['message']['content']
         if not isinstance(content, str) or not content.strip():
-            raise ValueError('invalid model output')
+            if result.get('done_reason')=='length':
+                raise OutputBudgetExhausted('no answer within generation allowance')
+            raise EmptyModelOutput('invalid model output')
         prompt = result.get('prompt_eval_count')
         self.last_usage = {'output_tokens': count, 'input_tokens': prompt if type(prompt) is int and prompt >= 0 else None}
         return content
