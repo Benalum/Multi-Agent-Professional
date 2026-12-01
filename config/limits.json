@@ -1,0 +1,13 @@
+{
+  "max_calls": 7,
+  "max_tokens": 256,
+  "timeout_seconds": 60,
+  "max_context_chars": 12000,
+  "literature_results": 10,
+  "curriculum_assignments": 10,
+  "document_bytes": 20971520,
+  "response_bytes": 1048576,
+  "metadata_bytes": 2000000,
+  "metadata_timeout_seconds": 20,
+  "hybrid_candidates": 1
+}
