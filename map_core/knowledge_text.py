@@ -14,40 +14,41 @@ TARGETS = {
 }
 # Unit conversions into the original solver's canonical fields.
 FIELDS = {
-    'enthalpy': ('enthalpy_kj_mol', {'kj/mol': (1,0), 'j/mol': (.001,0)}),
-    'entropy': ('entropy_j_mol_k', {'j/mol/k': (1,0), 'kj/mol/k': (1000,0)}),
-    'temperature': ('temperature_k', {'k': (1,0), '°c': (1,273.15)}),
-    'initial molarity': ('initial_molarity', {'mol/l': (1,0), 'm': (1,0)}),
-    'initial volume': ('initial_volume_ml', {'ml': (1,0), 'l': (1000,0)}),
-    'final volume': ('final_volume_ml', {'ml': (1,0), 'l': (1000,0)}),
+    'enthalpy': ('enthalpy_kj_mol', {'kJ/mol': (1,0), 'J/mol': (.001,0)}),
+    'entropy': ('entropy_j_mol_k', {'J/mol/K': (1,0), 'kJ/mol/K': (1000,0)}),
+    'temperature': ('temperature_k', {'K': (1,0), '°C': (1,273.15)}),
+    'initial molarity': ('initial_molarity', {'mol/L': (1,0), 'mol/l': (1,0), 'M': (1,0)}),
+    'initial volume': ('initial_volume_ml', {'mL': (1,0), 'ml': (1,0), 'L': (1000,0), 'l': (1000,0)}),
+    'final volume': ('final_volume_ml', {'mL': (1,0), 'ml': (1,0), 'L': (1000,0), 'l': (1000,0)}),
     'amount': ('moles', {'mol': (1,0)}),
-    'volume': ('volume_l', {'l': (1,0), 'ml': (.001,0)}),
+    'volume': ('volume_l', {'L': (1,0), 'l': (1,0), 'mL': (.001,0), 'ml': (.001,0)}),
     'rate constant': ('rate_per_s', {'1/s': (1,0), '1/min': (1/60,0)}),
     'time': ('time_s', {'s': (1,0), 'min': (60,0)}),
 }
 NUMBER = r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?'
-QUANTITY = re.compile(r'('+'|'.join(FIELDS)+r')\s*(?:=|is)?\s*('+NUMBER+r')\s*([^\s]+)')
+QUANTITY = re.compile(r'('+'|'.join(FIELDS)+r')\s*(?:=|is)?\s*('+NUMBER+r')\s*([^\s]+)',re.IGNORECASE)
 
 def parse(question):
     if not isinstance(question,str) or not 1 <= len(question) <= 2000:
         raise ValueError('invalid text length')
-    text = ' '.join(question.lower().replace('−','-').split()).rstrip('?.')
-    parts = re.split(r'\s+(?:given|with)\s+',text)
+    text = ' '.join(question.replace('−','-').split()).rstrip('?.')
+    parts = re.split(r'\s+(?:given|with)\s+',text,flags=re.IGNORECASE)
     if len(parts)!=2:
         raise ValueError('use a requested calculation followed by given quantities')
     request, quantities = parts
+    request = request.lower()
     label = next((name for name,pattern in TARGETS.items()
                   if re.fullmatch(r'(?:calculate|find|determine) (?:the )?(?:'+pattern+r')',request)),None)
     if label is None:
         raise ValueError('unsupported requested calculation')
     values = {}
     # Accept commas, semicolons, or the word and; no unparsed clauses.
-    for part in re.split(r'\s*[,;]\s*(?:and\s+)?|\s+and\s+', quantities):
+    for part in re.split(r'\s*[,;]\s*(?:and\s+)?|\s+and\s+', quantities, flags=re.IGNORECASE):
         match = QUANTITY.fullmatch(part)
         if not match:
             raise ValueError('unrecognized quantity; use a named value and explicit unit')
         name, raw, unit = match.groups()
-        field, units = FIELDS[name]
+        field, units = FIELDS[name.lower()]
         if field in values or unit not in units:
             raise ValueError('duplicate quantity or unsupported unit')
         scale,offset = units[unit]
