@@ -33,3 +33,8 @@ class TrainingPlanTests(unittest.TestCase):
     def test_limits(self):
         for kw in ({'iterations':0},{'batch_size':33},{'learning_rate':float('nan')}):
             with self.assertRaises(ValueError): self.plan(**kw)
+    def test_config(self):
+        p=self.plan(limits={'training_iterations':42,'training_batch_size':2,'training_lr_millionths':50})
+        self.assertEqual((p.iterations,p.batch_size,p.learning_rate),(42,2,0.00005))
+    def test_model_output(self):
+        with self.assertRaises(ValueError): plan_mlx(str(self.model),self.data,self.model/'adapter')
