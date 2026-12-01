@@ -1,0 +1,246 @@
+[
+  {
+    "id": "r1",
+    "question": "Determine density of a sample using its mass and volume",
+    "values": {
+      "mass_g": 42,
+      "volume_ml": 12
+    },
+    "expected": {
+      "concept": "density",
+      "value": 3.5,
+      "unit": "g/mL"
+    }
+  },
+  {
+    "id": "r2",
+    "question": "Find material density for the given volume and mass",
+    "values": {
+      "mass_g": 5,
+      "volume_ml": 20
+    },
+    "expected": {
+      "concept": "density",
+      "value": 0.25,
+      "unit": "g/mL"
+    }
+  },
+  {
+    "id": "r3",
+    "question": "Determine number of moles given molar mass and sample mass",
+    "values": {
+      "mass_g": 88,
+      "molar_mass": 44
+    },
+    "expected": {
+      "concept": "moles",
+      "value": 2,
+      "unit": "mol"
+    }
+  },
+  {
+    "id": "r4",
+    "question": "Calculate moles using molar mass of substance",
+    "values": {
+      "mass_g": 8,
+      "molar_mass": 32
+    },
+    "expected": {
+      "concept": "moles",
+      "value": 0.25,
+      "unit": "mol"
+    }
+  },
+  {
+    "id": "r5",
+    "question": "Find Gibbs free energy using entropy and enthalpy at given temperature",
+    "values": {
+      "enthalpy_kj_mol": 15,
+      "entropy_j_mol_k": 80,
+      "temperature_k": 250
+    },
+    "expected": {
+      "concept": "gibbs",
+      "value": -5,
+      "unit": "kJ/mol"
+    }
+  },
+  {
+    "id": "r6",
+    "question": "Calculate thermodynamic free energy from enthalpy and entropy",
+    "values": {
+      "enthalpy_kj_mol": -10,
+      "entropy_j_mol_k": -50,
+      "temperature_k": 300
+    },
+    "expected": {
+      "concept": "gibbs",
+      "value": 5,
+      "unit": "kJ/mol"
+    }
+  },
+  {
+    "id": "n1",
+    "question": "Determine ideal gas pressure from temperature, volume and moles",
+    "values": {
+      "moles": 2,
+      "temperature_k": 300,
+      "volume_l": 20
+    },
+    "expected": {
+      "concept": "ideal_gas",
+      "value": 2.49433878,
+      "unit": "bar"
+    }
+  },
+  {
+    "id": "n2",
+    "question": "Find pressure of an ideal gas in a container",
+    "values": {
+      "moles": 1,
+      "temperature_k": 250,
+      "volume_l": 5
+    },
+    "expected": {
+      "concept": "ideal_gas",
+      "value": 4.1572313,
+      "unit": "bar"
+    }
+  },
+  {
+    "id": "n3",
+    "question": "Find fraction remaining after first order decay",
+    "values": {
+      "rate_per_s": 0.2,
+      "time_s": 5
+    },
+    "expected": {
+      "concept": "first_order",
+      "value": 0.36787944117144233,
+      "unit": "fraction"
+    }
+  },
+  {
+    "id": "n4",
+    "question": "Calculate remaining reactant fraction for exponential decay",
+    "values": {
+      "rate_per_s": 0.2,
+      "time_s": 0
+    },
+    "expected": {
+      "concept": "first_order",
+      "value": 1,
+      "unit": "fraction"
+    }
+  },
+  {
+    "id": "u1",
+    "question": "Who wrote Hamlet?",
+    "values": {},
+    "expected": null
+  },
+  {
+    "id": "u2",
+    "question": "Determine density from mass and volume",
+    "values": {
+      "mass_g": 5,
+      "volume_ml": 0
+    },
+    "expected": null
+  },
+  {
+    "id": "v3n1",
+    "question": "Find the molarity of a solution containing a given quantity of dissolved solute",
+    "values": {
+      "solute_mol": 0.25,
+      "solution_l": 0.5
+    },
+    "expected": {
+      "concept": "molarity",
+      "value": 0.5,
+      "unit": "mol/L"
+    }
+  },
+  {
+    "id": "v3n2",
+    "question": "Determine molar concentration using solute moles and liters of solution",
+    "values": {
+      "solute_mol": 0.06,
+      "solution_l": 0.2
+    },
+    "expected": {
+      "concept": "molarity",
+      "value": 0.3,
+      "unit": "mol/L"
+    }
+  },
+  {
+    "id": "v3n3",
+    "question": "Find heat absorbed by a sample from its specific heat and temperature rise",
+    "values": {
+      "mass_g": 50,
+      "specific_heat_j_g_k": 4.18,
+      "delta_temperature_k": 10
+    },
+    "expected": {
+      "concept": "calorimetry",
+      "value": 2090,
+      "unit": "J"
+    }
+  },
+  {
+    "id": "v3n4",
+    "question": "Calculate the heat released by a cooling sample using its specific heat capacity",
+    "values": {
+      "mass_g": 100,
+      "specific_heat_j_g_k": 0.9,
+      "delta_temperature_k": -20
+    },
+    "expected": {
+      "concept": "calorimetry",
+      "value": -1800,
+      "unit": "J"
+    }
+  },
+  {
+    "id": "v3n5",
+    "question": "Determine the first order half life given the rate coefficient",
+    "values": {
+      "rate_per_s": 0.1
+    },
+    "expected": {
+      "concept": "half_life",
+      "value": 6.931471805599453,
+      "unit": "s"
+    }
+  },
+  {
+    "id": "v3n6",
+    "question": "Find the half life duration for a first order decay reaction",
+    "values": {
+      "rate_per_s": 0.02
+    },
+    "expected": {
+      "concept": "half_life",
+      "value": 34.657359027997266,
+      "unit": "s"
+    }
+  },
+  {
+    "id": "v3u1",
+    "question": "Determine molar concentration of solution from solute and liters",
+    "values": {
+      "solute_mol": 2,
+      "solution_l": 0
+    },
+    "expected": null
+  },
+  {
+    "id": "v3u2",
+    "question": "Find half life from the first order rate coefficient",
+    "values": {
+      "rate_per_s": 0
+    },
+    "expected": null
+  }
+]
