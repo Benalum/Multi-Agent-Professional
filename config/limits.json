@@ -13,5 +13,7 @@
   "checkpoint_bytes": 104857600,
   "training_iterations": 100,
   "training_batch_size": 1,
-  "training_lr_millionths": 100
+  "training_lr_millionths": 100,
+  "sweep_total_calls": 10000,
+  "sweep_configurations": 16
 }
