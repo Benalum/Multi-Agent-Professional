@@ -22,3 +22,13 @@ python -m map_core.knowledge_text 'Calculate Gibbs free energy given enthalpy = 
 python -m unittest discover -s tests -p 'test_knowledge*.py' -v
 ```
 Actual sandbox execution: 21/21 isolated tests passed in 0.073s. CLI returned -10.0 kJ/mol with canonical quantities. Final tested source blobs: a6f84080a15d7a3ee71af01ba8abfb7faadae3d0 (module), 72fd6cb09f435629e1249cb01bf1207c969bb368 (tests), both verified after upload. Original source and test blobs also verified. Full repo suite and CI not run here; new interface not yet tested on user hardware. No production promotion.
+
+## Data-driven education prototype
+User logs at 8283479 confirmed 21/21 knowledge-first tests in 0.031s on macOS; three supported text questions correct, unsupported quantum entanglement question abstained. New independent lesson_engine.py loads 2–16 declarative lessons, with original synthetic phrases, bounded canonical fields, assumptions, source metadata and expression trees restricted to add/sub/mul/div/exp. A scratch-trained softmax router is rebuilt from the supplied lessons at startup. New concepts can be added without modifying solver source when expressible in the supported operations. This is not automatic literature extraction or verification. Source claims are untrusted metadata; hand-authored lessons require independent review. No unit inference, persistent checkpoint, cross-equation planning, or production promotion. The existing text interface remains separate.
+
+Actual isolated sandbox execution: 10/10 lesson-engine tests passed in 0.016s; three CLI examples using the shipped catalog returned density 2.7 g/mL, moles 2.0 mol, Gibbs -10.0 kJ/mol. First combined CLI command timed out after its first successful result; remaining two were rerun successfully. Exact tested Git blobs e44b72cd502b2ba8f5f58d84c2c5510379fe6244, 9ce39eaca62c5531dbedfcf10ade5f162f8be4b7 and 8c5f654e52353f43f69a736f1c16ca0f5944aa84 were verified after upload. Full repository suite not executed. Numerical bounds and input format deliberately restricted; a malicious or mistaken lesson can still supply a false equation, so only reviewed local lessons should be used. No protected examination data used.
+
+```sh
+python -m unittest discover -s tests -p test_lesson_engine.py -v
+python -m map_core.lesson_engine --lessons examples/chemistry_lessons.json --question 'Determine material density from mass and volume' --values '{"mass_g":81,"volume_ml":30}'
+```
