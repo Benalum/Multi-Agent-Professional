@@ -10,5 +10,8 @@
   "metadata_bytes": 2000000,
   "metadata_timeout_seconds": 20,
   "hybrid_candidates": 1,
-  "checkpoint_bytes": 104857600
+  "checkpoint_bytes": 104857600,
+  "training_iterations": 100,
+  "training_batch_size": 1,
+  "training_lr_millionths": 100
 }
