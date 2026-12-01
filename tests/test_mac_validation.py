@@ -29,6 +29,8 @@ class ValidationTests(unittest.TestCase):
             self.assertEqual(jobs['psychology']['action'],'evaluate_research_candidate')
             self.assertEqual(set(r['definition_benchmarks']),{'psychology','behavioral_psychology'})
             self.assertEqual(r['definition_benchmarks']['psychology']['total'],16)
+            self.assertEqual(r['education_feedback']['psychology']['objectives'][0]['action'],'improve_scope_rejection')
+            self.assertFalse(r['education_feedback']['psychology']['training_authorized'])
             self.assertFalse(r['competency_verified'])
             self.assertFalse(r['promotion_authorized'])
 
